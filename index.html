@@ -12,7 +12,6 @@
             padding: 0;
             box-sizing: border-box;
         }
-
         :root {
             --primary-dark: #0a0a0a;
             --secondary-dark: #151515;
@@ -25,7 +24,6 @@
             --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
             --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.1);
         }
-
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--primary-dark);
@@ -33,7 +31,6 @@
             line-height: 1.6;
             overflow-x: hidden;
         }
-
         /* Subtle Grid Background */
         body::before {
             content: '';
@@ -49,13 +46,11 @@
             pointer-events: none;
             z-index: -1;
         }
-
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 2rem;
         }
-
         /* Header */
         header {
             position: fixed;
@@ -67,14 +62,12 @@
             z-index: 1000;
             transition: all 0.3s ease;
         }
-
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 1.5rem 2rem;
         }
-
         .logo {
             font-family: 'JetBrains Mono', monospace;
             font-size: 1.2rem;
@@ -83,7 +76,6 @@
             text-decoration: none;
             position: relative;
         }
-
         .logo::after {
             content: '';
             position: absolute;
@@ -95,17 +87,14 @@
             transform: scaleX(0);
             transition: transform 0.3s ease;
         }
-
         .logo:hover::after {
             transform: scaleX(1);
         }
-
         .nav-links {
             display: flex;
             list-style: none;
             gap: 3rem;
         }
-
         .nav-links a {
             color: var(--text-secondary);
             text-decoration: none;
@@ -114,11 +103,9 @@
             transition: all 0.3s ease;
             position: relative;
         }
-
         .nav-links a:hover {
             color: var(--text-primary);
         }
-
         .nav-links a::after {
             content: '';
             position: absolute;
@@ -129,11 +116,9 @@
             background: var(--accent-cyan);
             transition: width 0.3s ease;
         }
-
         .nav-links a:hover::after {
             width: 100%;
         }
-
         /* Hero Section */
         .hero {
             min-height: 100vh;
@@ -142,7 +127,6 @@
             position: relative;
             overflow: hidden;
         }
-
         /* Video Background */
         .hero-video {
             position: absolute;
@@ -156,7 +140,6 @@
             transform: translateX(-50%) translateY(-50%);
             object-fit: cover;
         }
-
         /* Video Overlay - untuk menggelapkan video agar text tetap readable */
         .video-overlay {
             position: absolute;
@@ -167,7 +150,6 @@
             background: rgba(0, 0, 0, 0.6); /* Dark overlay */
             z-index: -1;
         }
-
         /* Hero Content - pastikan tetap di atas video */
         .hero-content {
             max-width: 800px;
@@ -175,7 +157,6 @@
             position: relative;
             z-index: 2;
         }
-
         .hero-subtitle {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.9rem;
@@ -184,7 +165,6 @@
             text-transform: uppercase;
             letter-spacing: 2px;
         }
-
         .hero-title {
             font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 700;
@@ -195,7 +175,6 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .hero-description {
             font-size: 1.2rem;
             color: var(--text-secondary);
@@ -203,7 +182,6 @@
             margin-bottom: 3rem;
             max-width: 600px;
         }
-
         .cta-button {
             display: inline-flex;
             align-items: center;
@@ -218,7 +196,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .cta-button::before {
             content: '';
             position: absolute;
@@ -230,16 +207,13 @@
             transition: left 0.3s ease;
             z-index: -1;
         }
-
         .cta-button:hover::before {
             left: 0;
         }
-
         .cta-button:hover {
             color: var(--primary-dark);
             border-color: var(--accent-cyan);
         }
-
         /* Floating Elements */
         .floating-element {
             position: absolute;
@@ -247,7 +221,6 @@
             border-radius: 50%;
             animation: float 6s ease-in-out infinite;
         }
-
         .floating-element:nth-child(1) {
             width: 100px;
             height: 100px;
@@ -255,7 +228,6 @@
             right: 10%;
             animation-delay: 0s;
         }
-
         .floating-element:nth-child(2) {
             width: 60px;
             height: 60px;
@@ -263,7 +235,6 @@
             right: 20%;
             animation-delay: 2s;
         }
-
         .floating-element:nth-child(3) {
             width: 80px;
             height: 80px;
@@ -271,12 +242,10 @@
             right: 30%;
             animation-delay: 4s;
         }
-
         @keyframes float {
             0%, 100% { transform: translateY(0px); opacity: 0.3; }
             50% { transform: translateY(-20px); opacity: 0.6; }
         }
-
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -287,38 +256,32 @@
                 transform: translateY(0);
             }
         }
-
         /* Section Styling */
         .section {
             padding: 5rem 0;
             border-top: 1px solid var(--border-subtle);
         }
-
         .section-header {
             text-align: center;
             margin-bottom: 4rem;
         }
-
         .section-number {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.9rem;
             color: var(--accent-cyan);
             margin-bottom: 0.5rem;
         }
-
         .section-title {
             font-size: 2.5rem;
             font-weight: 600;
             margin-bottom: 1rem;
         }
-
         .section-description {
             font-size: 1.1rem;
             color: var(--text-secondary);
             max-width: 600px;
             margin: 0 auto;
         }
-
         /* About Section */
         .about-content {
             display: grid;
@@ -326,11 +289,9 @@
             gap: 4rem;
             align-items: center;
         }
-
         .about-image {
             position: relative;
         }
-
         .about-image img {
             width: 100%;
             max-width: 350px;
@@ -339,7 +300,6 @@
             border-radius: 8px;
             border: 1px solid var(--border-subtle);
         }
-
         .about-image::before {
             content: '';
             position: absolute;
@@ -353,26 +313,22 @@
             max-width: 350px;
             max-height: 400px;
         }
-
         .about-text h3 {
             font-size: 1.5rem;
             margin-bottom: 1.5rem;
             color: var(--text-primary);
         }
-
         .about-text p {
             color: var(--text-secondary);
             margin-bottom: 1.5rem;
             line-height: 1.7;
         }
-
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
             margin-top: 3rem;
         }
-
         .stat-item {
             text-align: center;
             padding: 1.5rem;
@@ -380,59 +336,49 @@
             border-radius: 8px;
             transition: all 0.3s ease;
         }
-
         .stat-item:hover {
             border-color: var(--accent-cyan);
             box-shadow: var(--shadow-glow);
         }
-
         .stat-number {
             font-size: 2rem;
             font-weight: 700;
             color: var(--accent-cyan);
             margin-bottom: 0.5rem;
         }
-
         .stat-label {
             color: var(--text-secondary);
             font-size: 0.9rem;
         }
-
         /* Skills Section */
         .skills {
             background: var(--secondary-dark);
         }
-
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
-
         .skill-category {
             padding: 2rem;
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
             transition: all 0.3s ease;
         }
-
         .skill-category:hover {
             border-color: var(--accent-purple);
             transform: translateY(-5px);
         }
-
         .skill-category h4 {
             font-size: 1.3rem;
             margin-bottom: 1rem;
             color: var(--text-primary);
         }
-
         .skill-list {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
         }
-
         .skill-tag {
             padding: 0.5rem 1rem;
             background: rgba(0, 212, 255, 0.1);
@@ -442,13 +388,11 @@
             color: var(--accent-cyan);
             font-family: 'JetBrains Mono', monospace;
         }
-
         /* Projects Section - FIXED */
         .projects-grid {
             display: grid;
             gap: 4rem;
         }
-
         .project-card {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -458,20 +402,16 @@
             border-bottom: 1px solid var(--border-subtle);
             min-height: 400px;
         }
-
         .project-card:last-child {
             border-bottom: none;
         }
-
         /* Alternating layout untuk project genap */
         .project-card:nth-child(even) .project-image {
             order: 2;
         }
-
         .project-card:nth-child(even) .project-info {
             order: 1;
         }
-
         .project-image {
             position: relative;
             overflow: hidden;
@@ -479,18 +419,15 @@
             border: 1px solid var(--border-subtle);
             height: 300px;
         }
-
         .project-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.3s ease;
         }
-
         .project-image:hover img {
             transform: scale(1.05);
         }
-
         .project-image::before {
             content: '';
             position: absolute;
@@ -503,36 +440,30 @@
             transition: opacity 0.3s ease;
             z-index: 1;
         }
-
         .project-image:hover::before {
             opacity: 0.8;
         }
-
         .project-info {
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
-
         .project-info h4 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
             color: var(--text-primary);
         }
-
         .project-info p {
             color: var(--text-secondary);
             margin-bottom: 1.5rem;
             line-height: 1.6;
         }
-
         .project-tech {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
             margin-bottom: 2rem;
         }
-
         .tech-tag {
             padding: 0.3rem 0.8rem;
             background: rgba(139, 92, 246, 0.1);
@@ -542,12 +473,10 @@
             color: var(--accent-purple);
             font-family: 'JetBrains Mono', monospace;
         }
-
         .project-links {
             display: flex;
             gap: 1rem;
         }
-
         .project-link {
             padding: 0.8rem 1.5rem;
             border: 1px solid var(--border-subtle);
@@ -557,45 +486,37 @@
             font-size: 0.9rem;
             transition: all 0.3s ease;
         }
-
         .project-link:hover {
             border-color: var(--accent-cyan);
             color: var(--accent-cyan);
         }
-
         .project-link.primary {
             background: var(--accent-cyan);
             color: var(--primary-dark);
             border-color: var(--accent-cyan);
         }
-
         .project-link.primary:hover {
             background: transparent;
             color: var(--accent-cyan);
         }
-
         /* Contact Section */
         .contact {
             background: var(--secondary-dark);
         }
-
         .contact-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
         }
-
         .contact-info h3 {
             font-size: 1.5rem;
             margin-bottom: 1.5rem;
         }
-
         .contact-info p {
             color: var(--text-secondary);
             margin-bottom: 2rem;
             line-height: 1.6;
         }
-
         .contact-item {
             display: flex;
             align-items: center;
@@ -606,58 +527,145 @@
             border-radius: 8px;
             transition: all 0.3s ease;
         }
-
         .contact-item:hover {
             border-color: var(--accent-cyan);
         }
-
         .contact-icon {
             width: 20px;
             height: 20px;
             color: var(--accent-cyan);
         }
-
-        .contact-form {
+        /* Contact CTA Styling with Video Background */
+        .contact-cta {
+            position: relative;
             background: var(--primary-dark);
-            padding: 2rem;
+            padding: 4rem 3rem;
             border: 1px solid var(--border-subtle);
-            border-radius: 8px;
+            border-radius: 12px;
+            text-align: center;
+            overflow: hidden;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-
-        .form-group {
-            margin-bottom: 1.5rem;
+        
+        /* CTA Video Background */
+        .cta-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 1;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+            border-radius: 12px;
         }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
+        
+        /* CTA Video Overlay */
+        .cta-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            padding: 1rem;
-            background: var(--secondary-dark);
-            border: 1px solid var(--border-subtle);
-            border-radius: 4px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2;
+            border-radius: 12px;
+        }
+        
+        /* CTA Content */
+        .cta-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+        }
+        
+        .contact-message {
+            font-size: 1.2rem;
             color: var(--text-primary);
-            font-family: inherit;
-            transition: border-color 0.3s ease;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            font-weight: 500;
         }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent-cyan);
+        
+        /* Contact Buttons Container */
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
         }
-
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
+        
+        /* Base Contact Button Style */
+        .contact-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            min-width: 180px;
+            position: relative;
+            overflow: hidden;
         }
-
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+        .whatsapp-btn:hover {
+            background: #20c95a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            color: white;
+        }
+        
+        /* Email Button */
+        .email-btn {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+        }
+        .email-btn:hover {
+            background: #00b8e6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+            color: var(--primary-dark);
+        }
+        
+        /* Button Hover Effects */
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .contact-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .contact-btn:active {
+            transform: translateY(0);
+        }
+        /* WhatsApp Button Style - Remove old styling */
         /* Footer */
         footer {
             background: var(--primary-dark);
@@ -665,14 +673,12 @@
             padding: 3rem 0;
             text-align: center;
         }
-
         .social-links {
             display: flex;
             justify-content: center;
             gap: 2rem;
             margin-bottom: 2rem;
         }
-
         .social-link {
             width: 50px;
             height: 50px;
@@ -685,92 +691,91 @@
             text-decoration: none;
             transition: all 0.3s ease;
         }
-
         .social-link:hover {
             border-color: var(--accent-cyan);
             color: var(--accent-cyan);
             transform: translateY(-2px);
         }
-
         .footer-text {
             color: var(--text-tertiary);
             font-size: 0.9rem;
         }
-
         /* Mobile Responsive */
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
             }
-
             .hero-title {
                 font-size: 2.5rem;
             }
-
             .hero-video {
                 min-width: 120%;
                 min-height: 120%;
             }
-
             .video-overlay {
                 background: rgba(0, 0, 0, 0.7);
             }
-
             .about-content,
             .contact-content {
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
-
             .project-card {
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
-
             .project-card:nth-child(even) .project-image,
             .project-card:nth-child(even) .project-info {
                 order: initial;
             }
-
             .stats-grid {
                 grid-template-columns: 1fr;
             }
-
             .skills-grid {
                 grid-template-columns: 1fr;
             }
-
             .social-links {
                 gap: 1rem;
             }
+            /* Mobile Contact Buttons */
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            .contact-cta {
+                padding: 2.5rem 1.5rem;
+                min-height: 250px;
+            }
+            .cta-video {
+                min-width: 110%;
+                min-height: 110%;
+            }
         }
-
         /* Smooth Animations */
         .fade-in {
             opacity: 0;
             transform: translateY(30px);
             transition: all 0.6s ease;
         }
-
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
         }
-
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
         }
-
         ::-webkit-scrollbar-track {
             background: var(--primary-dark);
         }
-
         ::-webkit-scrollbar-thumb {
             background: var(--accent-cyan);
             border-radius: 3px;
         }
-
         ::-webkit-scrollbar-thumb:hover {
             background: var(--accent-purple);
         }
@@ -789,14 +794,12 @@
             </ul>
         </nav>
     </header>
-
     <!-- Hero Section -->
     <section id="home" class="hero">
         <!-- Video Background -->
         <video class="hero-video" autoplay muted loop playsinline>
             <source src="image/bg.mp4" type="video/mp4">
         </video>
-
         <!-- Video Overlay -->
         <div class="video-overlay"></div>
         <div class="container">
@@ -816,7 +819,6 @@
         <div class="floating-element"></div>
         <div class="floating-element"></div>
     </section>
-
     <!-- About Section -->
     <section id="about" class="section">
         <div class="container">
@@ -845,7 +847,6 @@
             </div>
         </div>
     </section>
-
     <!-- Skills Section -->
     <section id="skills" class="section skills">
         <div class="container">
@@ -898,7 +899,6 @@
             </div>
         </div>
     </section>
-
     <!-- Projects Section -->
     <section id="projects" class="section">
         <div class="container">
@@ -930,7 +930,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="project-card">
                     <div class="project-image">
                         <img src="asset/zafasys.png" alt="ZafaSys">
@@ -951,7 +950,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="project-card">
                     <div class="project-image">
                         <img src="asset/Sistem manajemen sumber daya JTI.png" alt="Sistem manajemen sumber daya JTI">
@@ -973,7 +971,6 @@
                         </div>
                     </div>
                 </div>
-
                     <div class="project-card">
                     <div class="project-image">
                         <img src="" alt="Coming Soon">
@@ -998,7 +995,6 @@
             </div>
         </div>
     </section>
-
     <!-- Contact Section -->
     <section id="contact" class="section contact">
         <div class="container">
@@ -1006,7 +1002,7 @@
                 <div class="section-number">04</div>
                 <h2 class="section-title">Let's Work Together</h2>
                 <p class="section-description">
-                    Siap berkolaborasi untuk proyek berikutnya? Let’s connect and build something impactful together.
+                    Siap berkolaborasi untuk proyek berikutnya? Let's connect and build something impactful together.
                 </p>
             </div>
             <div class="contact-content fade-in">
@@ -1044,32 +1040,36 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
+                <div class="contact-cta">
+                    <!-- Video Background for CTA -->
+                    <video class="cta-video" autoplay muted loop playsinline>
+                        <source src="image\bg2.mp4" type="video/mp4">
+                    </video>
+                    <div class="cta-overlay"></div>
+                    
+                    <div class="cta-content">
+                        <p class="contact-message">
+                            Siap untuk memulai proyek atau kolaborasi? Mari kita diskusikan ide Anda!
+                        </p>
+                        <div class="contact-buttons">
+                            <a href="https://wa.me/6281333059990?text=Halo! Saya tertarik untuk mendiskusikan proyek dengan Anda." class="contact-btn whatsapp-btn" target="_blank">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.109"/>
+                                </svg>
+                                Chat via WhatsApp
+                            </a>
+                            <a href="mailto:faiqramzy2004@gmail.com?subject=Diskusi Proyek&body=Halo Faiq, saya tertarik untuk mendiskusikan proyek dengan Anda." class="contact-btn email-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                                Send Email
+                            </a>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-                    <button type="submit" class="cta-button" style="width: 100%; justify-content: center;">
-                        Send Message
-                        <span>→</span>
-                    </button>
-                </form>
+                </div>
             </div>
         </div>
     </section>
-
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -1093,7 +1093,6 @@
             <p class="footer-text">&copy; 2025 FaiqRN Portfolio.</p>
         </div>
     </footer>
-
     <script>
         // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1108,7 +1107,6 @@
                 }
             });
         });
-
         // Header scroll effect
         window.addEventListener('scroll', function() {
             const header = document.querySelector('header');
@@ -1120,13 +1118,11 @@
                 header.style.borderBottom = '1px solid var(--border-subtle)';
             }
         });
-
         // Intersection Observer for fade-in animations
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
         };
-
         const observer = new IntersectionObserver(function(entries) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1134,38 +1130,9 @@
                 }
             });
         }, observerOptions);
-
         // Observe all fade-in elements
         document.querySelectorAll('.fade-in').forEach(el => {
             observer.observe(el);
-        });
-
-        // Contact form handling
-        document.querySelector('.contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const button = this.querySelector('button[type="submit"]');
-            const originalText = button.innerHTML;
-            
-            // Show loading state
-            button.innerHTML = 'Sending... <span>⏳</span>';
-            button.style.pointerEvents = 'none';
-            
-            // Simulate form submission
-            setTimeout(() => {
-                button.innerHTML = 'Message Sent! <span>✓</span>';
-                button.style.background = 'var(--accent-cyan)';
-                button.style.color = 'var(--primary-dark)';
-                
-                // Reset form after 3 seconds
-                setTimeout(() => {
-                    this.reset();
-                    button.innerHTML = originalText;
-                    button.style.background = 'transparent';
-                    button.style.color = 'var(--accent-cyan)';
-                    button.style.pointerEvents = 'auto';
-                }, 3000);
-            }, 2000);
         });
 
         // Parallax effect for floating elements
@@ -1178,22 +1145,18 @@
                 element.style.transform = `translateY(${scrolled * speed}px)`;
             });
         });
-
         // Add cursor trail effect
         let mouseTrail = [];
         const maxTrailLength = 20;
-
         document.addEventListener('mousemove', function(e) {
             mouseTrail.push({
                 x: e.clientX,
                 y: e.clientY,
                 time: Date.now()
             });
-
             if (mouseTrail.length > maxTrailLength) {
                 mouseTrail.shift();
             }
-
             // Create trail dots
             if (Math.random() < 0.3) { // Reduce frequency
                 const dot = document.createElement('div');
@@ -1221,7 +1184,6 @@
                 }, 1000);
             }
         });
-
         // Add CSS for trail animation
         const trailStyle = document.createElement('style');
         trailStyle.textContent = `
@@ -1231,7 +1193,6 @@
             }
         `;
         document.head.appendChild(trailStyle);
-
         // Typing effect for hero subtitle
         function typeWriter(element, text, speed = 100) {
             let i = 0;
@@ -1247,7 +1208,6 @@
             
             type();
         }
-
         // Initialize typing effect when hero is visible
         const heroSubtitle = document.querySelector('.hero-subtitle');
         const originalSubtitleText = heroSubtitle.textContent;
@@ -1262,9 +1222,7 @@
                 }
             });
         });
-
         heroObserver.observe(document.querySelector('.hero'));
-
         // Add subtle hover effects to project cards
         document.querySelectorAll('.project-card').forEach(card => {
             card.addEventListener('mouseenter', function() {
@@ -1276,7 +1234,6 @@
                 this.style.transform = 'translateY(0)';
             });
         });
-
         // Add keyboard navigation
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
@@ -1284,10 +1241,8 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
-
         // Performance optimization: Throttle scroll events
         let ticking = false;
-
         function updateScrollEffects() {
             // Header effect
             const header = document.querySelector('header');
@@ -1298,7 +1253,6 @@
                 header.style.background = 'rgba(10, 10, 10, 0.8)';
                 header.style.borderBottom = '1px solid var(--border-subtle)';
             }
-
             // Parallax effect
             const scrolled = window.pageYOffset;
             const elements = document.querySelectorAll('.floating-element');
@@ -1307,17 +1261,14 @@
                 const speed = 0.5 + (index * 0.1);
                 element.style.transform = `translateY(${scrolled * speed}px)`;
             });
-
             ticking = false;
         }
-
         function requestTick() {
             if (!ticking) {
                 requestAnimationFrame(updateScrollEffects);
                 ticking = true;
             }
         }
-
         window.addEventListener('scroll', requestTick);
     </script>
 </body>
