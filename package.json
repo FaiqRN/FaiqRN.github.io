@@ -1,8 +1,12 @@
 {
-  "name": "faiqrn-pixel-train-portfolio",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
+	"name": "faiqrn.github.io",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
   "scripts": {
     "dev": "vite dev --port=3000 --host=0.0.0.0",
     "build": "vite build",

@@ -1363,13 +1363,18 @@ function once(get_value) {
 * @returns {(new_value?: T) => (T | void)}
 */
 function derived(fn) {
-	const get_value = ssr_context === null ? fn : once(fn);
-	/** @type {T | undefined} */
-	let updated_value;
+	return writable_derived(ssr_context === null ? fn : once(fn));
+}
+/**
+* @template T
+* @param {() => T} get_value
+* @returns {(new_value?: T) => (T | undefined)}
+*/
+function writable_derived(get_value) {
+	let updated_value = UNINITIALIZED;
 	return function(new_value) {
-		if (arguments.length === 0) return updated_value ?? get_value();
-		updated_value = new_value;
-		return updated_value;
+		if (arguments.length > 0) updated_value = new_value;
+		return updated_value === UNINITIALIZED ? get_value() : updated_value;
 	};
 }
 export { ensure_array_like as a, attr as c, escape_html as d, derived as i, clsx as l, attr_style as n, render as o, bind_props as r, getContext as s, attr_class as t, noop as u };

@@ -25,7 +25,7 @@ var options = {
 	csrf_trusted_origins: [],
 	service_worker_options: void 0,
 	templates: {
-		app: ({ head, body, assets, nonce, env }) => "<!doctype html>\n<html lang=\"en\">\n	<head>\n		<meta charset=\"utf-8\" />\n		<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n		<title>FaiqRN — Software Developer Portfolio</title>\n		<meta\n			name=\"description\"\n			content=\"Single-page pixel art subway carriage portfolio of FaiqRN, software developer.\"\n		/>\n		<meta property=\"og:title\" content=\"FaiqRN — Software Developer Portfolio\" />\n		<meta\n			property=\"og:description\"\n			content=\"Single-page pixel art subway carriage portfolio of FaiqRN, software developer.\"\n		/>\n		<meta property=\"og:type\" content=\"website\" />\n		<meta name=\"twitter:card\" content=\"summary_large_image\" />\n		" + head + "\n	</head>\n	<body data-sveltekit-preload-data=\"hover\">\n		<div style=\"display: contents\">" + body + "</div>\n	</body>\n</html>\n",
+		app: ({ head, body, assets, nonce, env }) => "<!doctype html>\n<html lang=\"en\">\n	<head>\n		<meta charset=\"utf-8\" />\n		<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n		<title>FaiqRN Portfolio</title>\n		<meta\n			name=\"description\"\n			content=\"Single-page pixel art subway carriage portfolio of FaiqRN, software developer.\"\n		/>\n		<meta property=\"og:title\" content=\"FaiqRN — Software Developer Portfolio\" />\n		<meta\n			property=\"og:description\"\n			content=\"Single-page pixel art subway carriage portfolio of FaiqRN, software developer.\"\n		/>\n		<meta property=\"og:type\" content=\"website\" />\n		<meta name=\"twitter:card\" content=\"summary_large_image\" />\n		" + head + "\n	</head>\n	<body data-sveltekit-preload-data=\"hover\">\n		<div style=\"display: contents\">" + body + "</div>\n	</body>\n</html>\n",
 		error: error_template_default
 	}
 };
@@ -261,7 +261,7 @@ function server_data_serializer(event, state) {
 	let promise_id = 1;
 	let max_nodes = -1;
 	const iterator = create_async_iterator();
-	const global = "__sveltekit_18a7cdz";
+	const global = "__sveltekit_13seovl";
 	/** @type {(js: JavaScriptTag, id: number) => any} */
 	const defer = is_devalue_5 ? (_, id) => `${global}.defer(${id})` : (js, id) => js`globalThis[${global}].defer(${id})`;
 	/** @param {number} index */
@@ -1556,7 +1556,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			"crossorigin"
 		]);
 	}
-	const global = "__sveltekit_18a7cdz";
+	const global = "__sveltekit_13seovl";
 	const { data, chunks } = data_serializer.get_data(csp);
 	if (page_config.ssr && page_config.csr) body += `\n\t\t\t${fetched.map((item) => serialize_data(item, resolve_opts.filterSerializedResponseHeaders, is_prerendering(state))).join("\n			")}`;
 	if (page_config.csr && client) {
@@ -1580,7 +1580,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			}
 		}
 		const blocks = [];
-		const properties = [`base: ${base_expression}`, `version: ${s("1797861086218")}`];
+		const properties = [`base: ${base_expression}`, `version: ${s("1797866020053")}`];
 		if (assets) properties.push(`assets: ${s(assets)}`);
 		if (client.uses_env_dynamic_public) properties.push(`env: ${load_env_eagerly ? "null" : devalue.uneval(rendered_env)}`);
 		if (chunks) {
