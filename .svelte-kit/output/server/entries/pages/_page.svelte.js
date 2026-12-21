@@ -163,37 +163,35 @@ var MENU_ITEMS = [
 		id: "experience",
 		label: "EXPERIENCE",
 		shortSummary: [
-			"2025 — Role Title (Placeholder Co.)",
-			"2024 — Role Title (Studio Example)",
-			"2023 — Intern Role (Lab Sample)",
-			"Stack: TS · Svelte · Node · SQL"
+			"2025 — Web Developer Intern · PT Multi Spunindo Jaya Tbk",
+			"2025–2026 — Freelance Web Developer · Zafa Kering Kentang",
+			"2022 — Data Entry · PT Pos Indonesia"
 		],
 		heading: "Experience",
-		subheading: "Placeholder timeline of software engineering roles and responsibilities."
+		subheading: "Information systems development, freelance work, and data entry experience."
 	},
 	{
 		id: "certifications",
 		label: "CERTIFICATIONS",
 		shortSummary: [
-			"2025 — Cloud Fundamentals Cert",
-			"2024 — Frontend Architecture Cert",
-			"2024 — Database Design Cert",
-			"2023 — Security Essentials Cert"
+			"2026 — Database-Driven Mobile App Development",
+			"2026 — TOEIC Listening & Reading: 515/990",
+			"2024 — Learn Fullstack Engineer"
 		],
 		heading: "Certifications",
-		subheading: "Placeholder credentials, coursework certificates, and verified badges."
+		subheading: "Professional certification, English proficiency, and full-stack training."
 	},
 	{
 		id: "contact",
 		label: "CONTACT",
 		shortSummary: [
-			"Email: hello@example.com",
-			"GitHub: github.com/faiqrn",
-			"LinkedIn: linkedin.com/in/faiqrn",
-			"Location: City, Country"
+			"Email: faiqramzynabighah3014@gmail.com",
+			"Phone: 0812-3266-006",
+			"GitHub: github.com/FaiqRN",
+			"LinkedIn: linkedin.com/in/faiqramzynabighah"
 		],
 		heading: "Contact",
-		subheading: "Placeholder channels for collaborations, freelance inquiries, or full-time roles."
+		subheading: "Based in Malang, East Java, Indonesia. Open to opportunities in information technology, especially system development, testing, and implementation."
 	}
 ];
 var PROJECT_FILTERS = [
@@ -347,100 +345,88 @@ var PROJECTS = [
 ];
 var EXPERIENCE = [
 	{
-		id: "exp-1",
-		period: "2025 — Present",
-		company: "Company Name Placeholder",
-		location: "Remote / City",
-		role: "Software Developer",
-		summary: "Placeholder description covering day-to-day feature delivery, frontend architecture, and collaborative code reviews.",
-		highlights: ["Placeholder achievement bullet describing a delivered module or workflow upgrade.", "Placeholder achievement bullet describing accessibility, testing, or performance work."],
+		id: "exp-msj",
+		period: "Jul 2025 – Dec 2025",
+		company: "PT Multi Spunindo Jaya Tbk",
+		location: "Sidoarjo, East Java",
+		role: "Web Developer Intern",
+		summary: "Co-developed MSJ Kopkar, an employee cooperative information system built with Laravel 12 and MSJ Framework. The system went into production by the end of the six-month internship.",
+		highlights: [
+			"Contributed to requirements analysis, ERD design, documentation, implementation, and testing as part of a two-person team.",
+			"Built multi-level loan approval, automatic installment and interest calculations, payroll deductions, manual loan settlement, and SHU reports.",
+			"Implemented role-based access control for five roles with feature-based dynamic menus.",
+			"Digitized processes previously handled with Excel and physical documents for five core cooperative administrators and its members.",
+			"Wrote Laravel unit and feature tests plus Web and API automation tests with Katalon Studio; collaborated using Git and GitLab."
+		],
 		stack: [
-			"TypeScript",
-			"SvelteKit",
-			"REST APIs"
+			"Laravel 12",
+			"MSJ Framework",
+			"MySQL",
+			"Katalon Studio",
+			"GitLab"
 		]
 	},
 	{
-		id: "exp-2",
-		period: "2024 — 2025",
-		company: "Studio Example Placeholder",
-		location: "City, Country",
-		role: "Frontend Engineer",
-		summary: "Placeholder summary of building accessible interfaces, reusable UI primitives, and interactive product prototypes.",
-		highlights: ["Placeholder bullet detailing design-system implementation and documentation.", "Placeholder bullet detailing cross-team collaboration with designers and QA."],
+		id: "exp-zafa",
+		period: "May 2025 – Jun 2025 · Mar 2026 – Jun 2026",
+		company: "UMKM Zafa Kering Kentang",
+		location: "Malang, East Java",
+		role: "Web Developer (Freelance)",
+		summary: "Co-developed ZafaSys, a web information system for distributing products to 24 partner stores. The system has been in use since July 2025 by five users: the owner, an admin, and three employees.",
+		highlights: [
+			"Built point-of-sale and partner-store distribution features as part of a two-person team.",
+			"Implemented inventory optimization using EOQ, safety stock, and reorder point recommendations.",
+			"Built partner-store performance recommendations using Content-Based Filtering, Item-Based Collaborative Filtering, and a Hybrid Recommendation System.",
+			"Integrated the Wablas WhatsApp API for customer follow-ups and promotions.",
+			"Deployed and configured the application on an Ubuntu VPS with Nginx and Cloudflare."
+		],
 		stack: [
-			"TypeScript",
-			"HTML/CSS",
-			"Vite"
-		]
-	},
-	{
-		id: "exp-3",
-		period: "2023 — 2024",
-		company: "Lab Sample Placeholder",
-		location: "Hybrid / City",
-		role: "Software Engineering Intern",
-		summary: "Placeholder overview of internship tasks including bug triage, automated test writing, and internal tooling fixes.",
-		highlights: ["Placeholder bullet covering a completed internal tool or dashboard view.", "Placeholder bullet covering documentation and QA regression test scripts."],
-		stack: [
+			"Laravel",
+			"MySQL",
+			"Redis",
+			"Bootstrap",
+			"Tailwind CSS",
 			"JavaScript",
-			"Git",
-			"SQL"
+			"Wablas"
 		]
+	},
+	{
+		id: "exp-pos",
+		period: "2022",
+		company: "PT Pos Indonesia",
+		location: "Malang, East Java",
+		role: "Data Entry (Non-contract)",
+		summary: "Entered data from the POS Indonesia website into Excel.",
+		highlights: ["Transferred website records into structured Excel files."],
+		stack: ["Microsoft Excel", "Data Entry"]
 	}
 ];
 var CERTIFICATIONS = [
 	{
-		id: "cert-1",
-		year: "2025",
-		issuer: "Issuer Name Placeholder",
-		title: "Cloud Fundamentals Certificate",
-		credentialId: "CRED-0001-XXXX",
-		summary: "Placeholder note summarizing core cloud deployment, static hosting, and CI/CD pipeline topics covered.",
-		skills: [
-			"Deployment",
-			"CI/CD",
-			"Networking"
-		]
+		id: "cert-bnsp",
+		year: "2026",
+		issuer: "Indonesian Professional Certification Authority (BNSP) · LSP Politeknik Negeri Malang",
+		title: "Database-Driven Mobile Application Development",
+		validity: "Nov 2026 – Nov 2029",
+		summary: "Certificate of Competence.",
+		skills: ["Database-driven apps", "Mobile application development"]
 	},
 	{
-		id: "cert-2",
+		id: "cert-toeic",
+		year: "2026",
+		issuer: "Politeknik Negeri Malang (ETS)",
+		title: "TOEIC Listening & Reading",
+		validity: "Jun 2026 – Jun 2028",
+		summary: "Score: 515/990 (Listening 310, Reading 205).",
+		skills: ["Listening: 310", "Reading: 205"]
+	},
+	{
+		id: "cert-fullstack",
 		year: "2024",
-		issuer: "Issuer Name Placeholder",
-		title: "Frontend Architecture Certificate",
-		credentialId: "CRED-0002-XXXX",
-		summary: "Placeholder note covering component state management, semantic markup, and keyboard accessibility.",
-		skills: [
-			"TypeScript",
-			"Accessibility",
-			"Performance"
-		]
-	},
-	{
-		id: "cert-3",
-		year: "2024",
-		issuer: "Issuer Name Placeholder",
-		title: "Relational Database Design Certificate",
-		credentialId: "CRED-0003-XXXX",
-		summary: "Placeholder note summarizing schema modeling, indexing fundamentals, and query optimization exercises.",
-		skills: [
-			"SQL",
-			"Modeling",
-			"Indexing"
-		]
-	},
-	{
-		id: "cert-4",
-		year: "2023",
-		issuer: "Issuer Name Placeholder",
-		title: "Web Security Essentials Certificate",
-		credentialId: "CRED-0004-XXXX",
-		summary: "Placeholder note covering input validation, content security policies, and safe authentication patterns.",
-		skills: [
-			"Security",
-			"Validation",
-			"Standards"
-		]
+		issuer: "Dot Indonesia · Nortis Academy",
+		title: "Learn Fullstack Engineer",
+		summary: "Full-stack engineering training program.",
+		skills: ["Full-stack engineering"]
 	}
 ];
 var CONTACT_ITEMS = [
@@ -449,22 +435,30 @@ var CONTACT_ITEMS = [
 		label: "Email",
 		value: "faiqramzynabighah3014@gmail.com",
 		href: "mailto:faiqramzynabighah3014@gmail.com",
-		note: "Placeholder email address — replace with your preferred inbox.",
+		note: "Reach out about information technology opportunities, collaborations, or freelance projects.",
+		copyable: true
+	},
+	{
+		id: "phone",
+		label: "Phone",
+		value: "0812-3266-006",
+		href: "https://wa.me/628123266006",
+		note: "Message me on WhatsApp.",
 		copyable: true
 	},
 	{
 		id: "github",
 		label: "GitHub",
-		value: "github.com/faiqrn",
-		href: "https://github.com/faiqrn",
-		note: "Placeholder profile link for source repositories and open-source notes."
+		value: "github.com/FaiqRN",
+		href: "https://github.com/FaiqRN",
+		note: "View my source repositories and development projects."
 	},
 	{
 		id: "linkedin",
 		label: "LinkedIn",
-		value: "linkedin.com/in/faiqrn",
-		href: "https://linkedin.com/in/faiqrn",
-		note: "Placeholder profile link for career timeline and direct messages."
+		value: "linkedin.com/in/faiqramzynabighah",
+		href: "https://linkedin.com/in/faiqramzynabighah",
+		note: "Connect with me about professional opportunities."
 	}
 ];
 var ABOUT_POSTER = {
@@ -798,7 +792,10 @@ function ContentPage($$renderer, $$props) {
 			const each_array_5 = ensure_array_like(CERTIFICATIONS);
 			for (let $$index_5 = 0, $$length = each_array_5.length; $$index_5 < $$length; $$index_5++) {
 				let cert = each_array_5[$$index_5];
-				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="flex flex-wrap items-center gap-x-2 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(cert.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(cert.issuer)}</span></div> <h2 class="mt-1.5 mb-1 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(cert.title)}</h2> <p class="m-0 text-sm"${attr_style(`color:${PALETTE.mid};`)}>ID: ${escape_html(cert.credentialId)}</p> <p class="mt-3 mb-4 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(cert.summary)}</p> <p class="m-0 border-t-2 pt-3 text-sm"${attr_style(`border-color:${PALETTE.mid};color:${PALETTE.mid};`)}>${escape_html(cert.skills.join(" · "))}</p></article>`);
+				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="flex flex-wrap items-center gap-x-2 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(cert.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(cert.issuer)}</span></div> <h2 class="mt-1.5 mb-1 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(cert.title)}</h2> `);
+				if (cert.validity) $$renderer.push(`<!--[0--><p class="m-0 text-sm"${attr_style(`color:${PALETTE.mid};`)}>Valid: ${escape_html(cert.validity)}</p>`);
+				else $$renderer.push("<!--[-1-->");
+				$$renderer.push(`<!--]--> <p class="mt-3 mb-4 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(cert.summary)}</p> <p class="m-0 border-t-2 pt-3 text-sm"${attr_style(`border-color:${PALETTE.mid};color:${PALETTE.mid};`)}>${escape_html(cert.skills.join(" · "))}</p></article>`);
 			}
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "contact") {

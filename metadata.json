@@ -1,6 +1,6 @@
 {
-  "name": "FaiqRN — Pixel Train Portfolio",
-  "description": "Single-page pixel art subway carriage portfolio built with SvelteKit and Svelte 5.",
+  "name": "FaiqRN Portfolio",
+  "description": "Portfolio built with SvelteKit and Svelte 5.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
