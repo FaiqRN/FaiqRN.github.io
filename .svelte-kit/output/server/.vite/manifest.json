@@ -1,0 +1,240 @@
+{
+  ".svelte-kit/generated/build/env/config.js": {
+    "file": "env.js",
+    "name": "env",
+    "src": ".svelte-kit/generated/build/env/config.js",
+    "isEntry": true
+  },
+  "_index-server.js": {
+    "file": "chunks/index-server.js",
+    "name": "index-server",
+    "imports": [
+      "_server2.js"
+    ]
+  },
+  "_internal.js": {
+    "file": "chunks/internal.js",
+    "name": "internal"
+  },
+  "_server.js": {
+    "file": "chunks/server.js",
+    "name": "server"
+  },
+  "_server2.js": {
+    "file": "chunks/server2.js",
+    "name": "server"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-400-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-cyrillic-400-normal.DfOZNMlW.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-400-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-500-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-cyrillic-500-normal.CR9SIKMr.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-500-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-600-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-cyrillic-600-normal.B3EuUOZG.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-600-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-700-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-cyrillic-700-normal.BrZTw8tu.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-cyrillic-700-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-400-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-400-normal.JapMNN6Z.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-400-normal.woff2": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-400-normal.DLrIX9QE.woff2",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-500-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-500-normal.Bq6pAlou.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-500-normal.woff2": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-500-normal.DC052d-m.woff2",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-600-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-600-normal.BNlgYbDL.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-600-normal.woff2": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-600-normal.Dd_Dy7u5.woff2",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-700-normal.BctWAS0u.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-700-normal.D3Xxx3QE.woff2",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-400-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-ext-400-normal.BkfTUL4s.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-400-normal.woff2": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-ext-400-normal.DdH6zlBQ.woff2",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-500-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-ext-500-normal.Bkr-oq6R.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-500-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-500-normal.woff2": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-ext-500-normal.BHT4w5qI.woff2",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-600-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-ext-600-normal.CDaIumwU.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-600-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-600-normal.woff2": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-ext-600-normal.Dha6RiOG.woff2",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-700-normal.woff": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-ext-700-normal.BadXkHzZ.woff",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-700-normal.woff"
+  },
+  "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-700-normal.woff2": {
+    "file": "_app/immutable/assets/pixelify-sans-latin-ext-700-normal.ClyJstAh.woff2",
+    "src": "node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-ext-700-normal.woff2"
+  },
+  "node_modules/@fontsource/press-start-2p/files/press-start-2p-cyrillic-400-normal.woff2": {
+    "file": "_app/immutable/assets/press-start-2p-cyrillic-400-normal.DBn7fddJ.woff2",
+    "src": "node_modules/@fontsource/press-start-2p/files/press-start-2p-cyrillic-400-normal.woff2"
+  },
+  "node_modules/@fontsource/press-start-2p/files/press-start-2p-cyrillic-ext-400-normal.woff2": {
+    "file": "_app/immutable/assets/press-start-2p-cyrillic-ext-400-normal.CIYZrvmP.woff2",
+    "src": "node_modules/@fontsource/press-start-2p/files/press-start-2p-cyrillic-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/press-start-2p/files/press-start-2p-greek-400-normal.woff2": {
+    "file": "_app/immutable/assets/press-start-2p-greek-400-normal.DQfalijU.woff2",
+    "src": "node_modules/@fontsource/press-start-2p/files/press-start-2p-greek-400-normal.woff2"
+  },
+  "node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff": {
+    "file": "_app/immutable/assets/press-start-2p-latin-400-normal.KLytu4cr.woff",
+    "src": "node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2": {
+    "file": "_app/immutable/assets/press-start-2p-latin-400-normal._wFEWmAB.woff2",
+    "src": "node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-ext-400-normal.woff": {
+    "file": "_app/immutable/assets/press-start-2p-latin-ext-400-normal.DBgyq7ky.woff",
+    "src": "node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-ext-400-normal.woff2": {
+    "file": "_app/immutable/assets/press-start-2p-latin-ext-400-normal.DpfYvR5A.woff2",
+    "src": "node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
+    "file": "remote-entry.js",
+    "name": "remote-entry",
+    "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
+    "isEntry": true,
+    "imports": [
+      "_internal.js",
+      "_server.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/components/error.svelte": {
+    "file": "entries/fallbacks/error.svelte.js",
+    "name": "entries/fallbacks/error.svelte",
+    "src": "node_modules/@sveltejs/kit/src/runtime/components/error.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js",
+      "_index-server.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/index.js": {
+    "file": "index.js",
+    "name": "index",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/index.js",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_internal.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@sveltejs/kit/src/runtime/server/instance.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/instance.js": {
+    "file": "chunks/instance.js",
+    "name": "instance",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/instance.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_internal.js",
+      ".svelte-kit/generated/build/env/config.js",
+      "_server2.js"
+    ]
+  },
+  "src/routes/+layout.svelte": {
+    "file": "entries/pages/_layout.svelte.js",
+    "name": "entries/pages/_layout.svelte",
+    "src": "src/routes/+layout.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_layout.kKEEDOJ8.css"
+    ],
+    "assets": [
+      "_app/immutable/assets/pixelify-sans-cyrillic-400-normal.DfOZNMlW.woff",
+      "_app/immutable/assets/pixelify-sans-latin-ext-400-normal.DdH6zlBQ.woff2",
+      "_app/immutable/assets/pixelify-sans-latin-ext-400-normal.BkfTUL4s.woff",
+      "_app/immutable/assets/pixelify-sans-latin-400-normal.DLrIX9QE.woff2",
+      "_app/immutable/assets/pixelify-sans-latin-400-normal.JapMNN6Z.woff",
+      "_app/immutable/assets/pixelify-sans-cyrillic-500-normal.CR9SIKMr.woff",
+      "_app/immutable/assets/pixelify-sans-latin-ext-500-normal.BHT4w5qI.woff2",
+      "_app/immutable/assets/pixelify-sans-latin-ext-500-normal.Bkr-oq6R.woff",
+      "_app/immutable/assets/pixelify-sans-latin-500-normal.DC052d-m.woff2",
+      "_app/immutable/assets/pixelify-sans-latin-500-normal.Bq6pAlou.woff",
+      "_app/immutable/assets/pixelify-sans-cyrillic-600-normal.B3EuUOZG.woff",
+      "_app/immutable/assets/pixelify-sans-latin-ext-600-normal.Dha6RiOG.woff2",
+      "_app/immutable/assets/pixelify-sans-latin-ext-600-normal.CDaIumwU.woff",
+      "_app/immutable/assets/pixelify-sans-latin-600-normal.Dd_Dy7u5.woff2",
+      "_app/immutable/assets/pixelify-sans-latin-600-normal.BNlgYbDL.woff",
+      "_app/immutable/assets/pixelify-sans-cyrillic-700-normal.BrZTw8tu.woff",
+      "_app/immutable/assets/pixelify-sans-latin-ext-700-normal.ClyJstAh.woff2",
+      "_app/immutable/assets/pixelify-sans-latin-ext-700-normal.BadXkHzZ.woff",
+      "_app/immutable/assets/pixelify-sans-latin-700-normal.D3Xxx3QE.woff2",
+      "_app/immutable/assets/pixelify-sans-latin-700-normal.BctWAS0u.woff",
+      "_app/immutable/assets/press-start-2p-cyrillic-ext-400-normal.CIYZrvmP.woff2",
+      "_app/immutable/assets/press-start-2p-cyrillic-400-normal.DBn7fddJ.woff2",
+      "_app/immutable/assets/press-start-2p-greek-400-normal.DQfalijU.woff2",
+      "_app/immutable/assets/press-start-2p-latin-ext-400-normal.DpfYvR5A.woff2",
+      "_app/immutable/assets/press-start-2p-latin-ext-400-normal.DBgyq7ky.woff",
+      "_app/immutable/assets/press-start-2p-latin-400-normal._wFEWmAB.woff2",
+      "_app/immutable/assets/press-start-2p-latin-400-normal.KLytu4cr.woff"
+    ]
+  },
+  "src/routes/+layout.ts": {
+    "file": "entries/pages/_layout.ts.js",
+    "name": "entries/pages/_layout.ts",
+    "src": "src/routes/+layout.ts",
+    "isEntry": true
+  },
+  "src/routes/+page.svelte": {
+    "file": "entries/pages/_page.svelte.js",
+    "name": "entries/pages/_page.svelte",
+    "src": "src/routes/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server2.js",
+      "_index-server.js",
+      "_internal.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_page.Coo79Df8.css"
+    ]
+  }
+}

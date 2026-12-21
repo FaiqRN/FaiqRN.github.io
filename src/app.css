@@ -1,0 +1,144 @@
+@import '@fontsource/pixelify-sans/400.css';
+@import '@fontsource/pixelify-sans/500.css';
+@import '@fontsource/pixelify-sans/600.css';
+@import '@fontsource/pixelify-sans/700.css';
+@import '@fontsource/press-start-2p/400.css';
+@import 'tailwindcss';
+
+:root {
+	/* Strict 4-color carriage and UI palette */
+	--c-dark: #24272b;
+	--c-mid: #89939d;
+	--c-light: #c0c6cc;
+	--c-bright: #e8eaed;
+
+	/* Self-hosted pixel typography (Press Start 2P for ultra-crisp blocky labels, Pixelify Sans for body & cards) */
+	--font-pixel: 'Pixelify Sans', monospace;
+	--font-pixel-display: 'Press Start 2P', 'Pixelify Sans', monospace;
+
+	/* Sunlight physical tuning variables */
+	--sun-angle: 22deg;
+	--sun-beam-color: #ffd54a;
+	--sun-core-color: #ffe680;
+	--sun-opacity-wall: 0.08;
+	--sun-opacity-seat: 0.15;
+	--sun-opacity-floor: 0.22;
+	--sun-core-wall: 0.04;
+	--sun-core-seat: 0.08;
+	--sun-core-floor: 0.15;
+	--sun-drift-speed: 6;
+
+	/* Tunnel physical sweep & steady warm cabin lamp variables */
+	--tunnel-ambient-opacity: 0.45;
+	--tunnel-lamp-color: #ffe9a8;
+	--tunnel-lamp-opacity: 0.18;
+	--tunnel-sweep-speed: 136;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100dvh;
+	overflow: hidden;
+	background-color: var(--c-dark);
+	color: var(--c-bright);
+	font-family: var(--font-pixel);
+	font-synthesis: none;
+}
+
+.pixelated {
+	image-rendering: -moz-crisp-edges;
+	image-rendering: -webkit-crisp-edges;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+/* Hard-edged pixel UI styling */
+.pixel-box {
+	border-radius: 0;
+	border: 3px solid var(--c-dark);
+	box-shadow: inset 0 0 0 2px var(--c-bright);
+}
+
+.pixel-panel {
+	border-radius: 0;
+	border: 2px solid var(--c-mid);
+	background-color: var(--c-dark);
+	color: var(--c-bright);
+}
+
+/* Subtle carriage vibration keyframes (compositor-only transform) */
+@keyframes carriage-shake {
+	0% { transform: translate(0px, 0px); }
+	8% { transform: translate(0px, -1px); }
+	16% { transform: translate(1px, 0px); }
+	24% { transform: translate(0px, 0px); }
+	35% { transform: translate(-1px, 1px); }
+	44% { transform: translate(0px, -1px); }
+	56% { transform: translate(0px, 0px); }
+	68% { transform: translate(1px, 1px); }
+	78% { transform: translate(-1px, 0px); }
+	89% { transform: translate(0px, -1px); }
+	100% { transform: translate(0px, 0px); }
+}
+
+.carriage-vibrate {
+	animation: carriage-shake 0.9s steps(1, end) infinite;
+}
+
+.carriage-vibrate-jolt {
+	animation: carriage-shake 0.28s steps(1, end) infinite;
+}
+
+.paused-motion,
+.paused-motion * {
+	animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.carriage-vibrate,
+	.carriage-vibrate-jolt {
+		animation: none !important;
+		transform: none !important;
+	}
+}
+
+/* Custom pixel scrollbar inside content overlay & modal */
+.pixel-scroll::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+.pixel-scroll::-webkit-scrollbar-track {
+	background: var(--c-dark);
+	border-left: 2px solid var(--c-mid);
+}
+
+.pixel-scroll::-webkit-scrollbar-thumb {
+	background: var(--c-mid);
+	border: 2px solid var(--c-dark);
+}
+
+.pixel-scroll::-webkit-scrollbar-thumb:hover {
+	background: var(--c-bright);
+}
+
+.pixel-scroll {
+	scrollbar-color: var(--c-mid) var(--c-dark);
+	scrollbar-width: thin;
+}
+
+/* Clear accessible focus ring using only the 4-color palette */
+button:focus-visible,
+a:focus-visible {
+	outline: 3px solid var(--c-bright);
+	outline-offset: 2px;
+}
