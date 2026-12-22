@@ -17,6 +17,7 @@ export type ThumbVariant = 'terminal' | 'grid' | 'rail' | 'graph' | 'wave' | 'bl
 export interface ProjectSlide {
 	variant: ThumbVariant;
 	caption: string;
+	image?: string;
 }
 
 export interface ProjectItem {

@@ -13,7 +13,7 @@ import type {
 
 export const IDENTITY = {
 	name: 'FaiqRN',
-	subtitle: 'software dev'
+	subtitle: 'Open To Work'
 } as const;
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -27,7 +27,8 @@ export const MENU_ITEMS: MenuItem[] = [
 			'[04] Project Delta — UI System'
 		],
 		heading: 'Selected Projects',
-		subheading: 'Placeholder case studies across web, systems, and developer tooling.'
+		subheading:
+			'A selection of web applications for cooperative operations, inventory optimization, lecturer workload management, and customer satisfaction surveys.'
 	},
 	{
 		id: 'experience',
@@ -68,23 +69,27 @@ export const MENU_ITEMS: MenuItem[] = [
 export const PROJECT_FILTERS = ['All', 'Web', 'Systems', 'Tools', 'Experiments'] as const;
 export type ProjectFilter = (typeof PROJECT_FILTERS)[number];
 
+function projectScreenshots(folder: string, count: number): ProjectItem['slides'] {
+	return Array.from({ length: count }, (_, index) => ({
+		variant: 'rail' as const,
+		caption: `Screenshot ${index + 1}`,
+		image: `assets/screenshots_project/${folder}/${index + 1}.webp`
+	}));
+}
+
 export const PROJECTS: ProjectItem[] = [
 	{
 		id: 'project-alpha',
 		category: 'Web',
 		year: '2025',
 		role: 'Lead Developer',
-		title: 'Project Alpha (Placeholder)',
+		title: 'MSJ Koperasi Karyawan',
 		description:
 			'Placeholder summary for a responsive web application focused on fast client-side state updates and clean typography.',
 		stack: ['SvelteKit', 'TypeScript', 'CSS'],
 		sourceUrl: 'https://github.com/example/project-alpha',
 		thumbVariant: 'rail',
-		slides: [
-			{ variant: 'rail', caption: 'Main carriage interface' },
-			{ variant: 'grid', caption: 'Responsive layout grid' },
-			{ variant: 'wave', caption: 'State update timeline' }
-		],
+		slides: projectScreenshots('MSJ-Koperasi', 24),
 		caseStudy: {
 			overview:
 				'Placeholder overview describing the product goals, target users, and overall technical scope of Project Alpha.',
@@ -101,17 +106,13 @@ export const PROJECTS: ProjectItem[] = [
 		category: 'Tools',
 		year: '2025',
 		role: 'Creator',
-		title: 'Project Beta (Placeholder)',
+		title: 'ZafaSys',
 		description:
 			'Placeholder description for a lightweight command-line utility built to automate repeatable local workflows.',
 		stack: ['TypeScript', 'Node.js', 'CLI'],
 		sourceUrl: 'https://github.com/example/project-beta',
 		thumbVariant: 'terminal',
-		slides: [
-			{ variant: 'terminal', caption: 'CLI runner output' },
-			{ variant: 'blocks', caption: 'Task pipeline modules' },
-			{ variant: 'graph', caption: 'Build timing report' }
-		],
+		slides: projectScreenshots('zafasys', 15),
 		caseStudy: {
 			overview:
 				'Placeholder overview describing the command-line tool interface and developer experience goals.',
@@ -128,17 +129,13 @@ export const PROJECTS: ProjectItem[] = [
 		category: 'Systems',
 		year: '2024',
 		role: 'Backend Engineer',
-		title: 'Project Gamma (Placeholder)',
+		title: 'Lecturer Workload Management System',
 		description:
 			'Placeholder summary for a backend service handling structured payloads, caching layers, and scheduled jobs.',
 		stack: ['Go', 'PostgreSQL', 'Docker'],
 		sourceUrl: 'https://github.com/example/project-gamma',
 		thumbVariant: 'graph',
-		slides: [
-			{ variant: 'graph', caption: 'Throughput metrics' },
-			{ variant: 'blocks', caption: 'Service architecture' },
-			{ variant: 'terminal', caption: 'Job queue logs' }
-		],
+		slides: projectScreenshots('Lecture_Workload_Management_System', 5),
 		caseStudy: {
 			overview:
 				'Placeholder overview detailing service boundaries, request lifecycle, and operational requirements.',
@@ -155,17 +152,13 @@ export const PROJECTS: ProjectItem[] = [
 		category: 'Experiments',
 		year: '2024',
 		role: 'Developer & Designer',
-		title: 'Project Delta (Placeholder)',
+		title: 'Sistem Survey Kepuasan Pelanggan (SSKP) Polinema',
 		description:
 			'Placeholder description for an interactive canvas experiment exploring crisp low-resolution rendering and parallax.',
 		stack: ['Canvas 2D', 'Svelte 5', 'SVG'],
 		sourceUrl: 'https://github.com/example/project-delta',
 		thumbVariant: 'grid',
-		slides: [
-			{ variant: 'grid', caption: 'Pixel layer study' },
-			{ variant: 'wave', caption: 'Frame pacing curve' },
-			{ variant: 'rail', caption: 'Viewport parallax preview' }
-		],
+		slides: projectScreenshots('Sistem_Survey_Kepuasan_Pelanggan_Polinema', 5),
 		caseStudy: {
 			overview:
 				'Placeholder overview explaining the visual study and motion constraints of Project Delta.',
@@ -212,7 +205,7 @@ export const EXPERIENCE: ExperienceItem[] = [
 			'Integrated the Wablas WhatsApp API for customer follow-ups and promotions.',
 			'Deployed and configured the application on an Ubuntu VPS with Nginx and Cloudflare.'
 		],
-		stack: ['Laravel', 'MySQL', 'Redis', 'Bootstrap', 'Tailwind CSS', 'JavaScript', 'Wablas']
+		stack: ['Laravel 13', 'MySQL', 'Redis', 'Bootstrap', 'Tailwind CSS', 'JavaScript', 'Wablas']
 	},
 	{
 		id: 'exp-pos',

@@ -31,7 +31,13 @@
 		style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
 	>
 		<div class={hasMultiple ? 'h-full w-full px-11 py-1' : 'h-full w-full'}>
-		{#if activeVariant === 'rail'}
+		{#if activeSlide?.image}
+			<img
+				src={activeSlide.image}
+				alt={`${labelPrefix} — ${activeSlide.caption}`}
+				class="h-full w-full object-contain"
+			/>
+		{:else if activeVariant === 'rail'}
 			<svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true">
 				<rect x="0" y="0" width="64" height="36" fill={PALETTE.dark} />
 				<rect x="4" y="5" width="56" height="20" fill={PALETTE.mid} />

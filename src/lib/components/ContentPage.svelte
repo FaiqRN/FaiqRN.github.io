@@ -131,7 +131,7 @@
 			</div>
 
 			{#if section === 'projects'}
-				<!-- Interactive Filter Bar -->
+				<!--
 				<div
 					class="mb-6 flex flex-wrap items-center gap-2"
 					role="group"
@@ -149,6 +149,7 @@
 						</button>
 					{/each}
 				</div>
+				-->
 
 				<!-- 2-column card grid (1 column on mobile) -->
 				<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -209,6 +210,14 @@
 				</div>
 			{:else if section === 'experience'}
 				<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+					<article
+						class="flex min-h-64 items-center justify-center border-4 border-dashed p-5"
+						style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
+					>
+						<h2 class="m-0 text-2xl font-bold" style={`color:${PALETTE.mid};`}>
+							Coming Soon
+						</h2>
+					</article>
 					{#each EXPERIENCE as exp (exp.id)}
 						<article
 							class="flex flex-col border-4 p-5"

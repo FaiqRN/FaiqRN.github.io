@@ -144,7 +144,7 @@ function AboutPhotoSlot($$renderer, $$props) {
 */
 var IDENTITY = {
 	name: "FaiqRN",
-	subtitle: "software dev"
+	subtitle: "Open To Work"
 };
 var MENU_ITEMS = [
 	{
@@ -157,7 +157,7 @@ var MENU_ITEMS = [
 			"[04] Project Delta — UI System"
 		],
 		heading: "Selected Projects",
-		subheading: "Placeholder case studies across web, systems, and developer tooling."
+		subheading: "A selection of web applications for cooperative operations, inventory optimization, lecturer workload management, and customer satisfaction surveys."
 	},
 	{
 		id: "experience",
@@ -194,20 +194,20 @@ var MENU_ITEMS = [
 		subheading: "Based in Malang, East Java, Indonesia. Open to opportunities in information technology, especially system development, testing, and implementation."
 	}
 ];
-var PROJECT_FILTERS = [
-	"All",
-	"Web",
-	"Systems",
-	"Tools",
-	"Experiments"
-];
+function projectScreenshots(folder, count) {
+	return Array.from({ length: count }, (_, index) => ({
+		variant: "rail",
+		caption: `Screenshot ${index + 1}`,
+		image: `assets/screenshots_project/${folder}/${index + 1}.webp`
+	}));
+}
 var PROJECTS = [
 	{
 		id: "project-alpha",
 		category: "Web",
 		year: "2025",
 		role: "Lead Developer",
-		title: "Project Alpha (Placeholder)",
+		title: "MSJ Koperasi Karyawan",
 		description: "Placeholder summary for a responsive web application focused on fast client-side state updates and clean typography.",
 		stack: [
 			"SvelteKit",
@@ -216,20 +216,7 @@ var PROJECTS = [
 		],
 		sourceUrl: "https://github.com/example/project-alpha",
 		thumbVariant: "rail",
-		slides: [
-			{
-				variant: "rail",
-				caption: "Main carriage interface"
-			},
-			{
-				variant: "grid",
-				caption: "Responsive layout grid"
-			},
-			{
-				variant: "wave",
-				caption: "State update timeline"
-			}
-		],
+		slides: projectScreenshots("MSJ-Koperasi", 24),
 		caseStudy: {
 			overview: "Placeholder overview describing the product goals, target users, and overall technical scope of Project Alpha.",
 			challenge: "Placeholder challenge note outlining performance targets, layout constraints, or legacy migration requirements.",
@@ -242,7 +229,7 @@ var PROJECTS = [
 		category: "Tools",
 		year: "2025",
 		role: "Creator",
-		title: "Project Beta (Placeholder)",
+		title: "ZafaSys",
 		description: "Placeholder description for a lightweight command-line utility built to automate repeatable local workflows.",
 		stack: [
 			"TypeScript",
@@ -251,20 +238,7 @@ var PROJECTS = [
 		],
 		sourceUrl: "https://github.com/example/project-beta",
 		thumbVariant: "terminal",
-		slides: [
-			{
-				variant: "terminal",
-				caption: "CLI runner output"
-			},
-			{
-				variant: "blocks",
-				caption: "Task pipeline modules"
-			},
-			{
-				variant: "graph",
-				caption: "Build timing report"
-			}
-		],
+		slides: projectScreenshots("zafasys", 15),
 		caseStudy: {
 			overview: "Placeholder overview describing the command-line tool interface and developer experience goals.",
 			challenge: "Placeholder challenge note covering zero-config execution and predictable error output across platforms.",
@@ -277,7 +251,7 @@ var PROJECTS = [
 		category: "Systems",
 		year: "2024",
 		role: "Backend Engineer",
-		title: "Project Gamma (Placeholder)",
+		title: "Lecturer Workload Management System",
 		description: "Placeholder summary for a backend service handling structured payloads, caching layers, and scheduled jobs.",
 		stack: [
 			"Go",
@@ -286,20 +260,7 @@ var PROJECTS = [
 		],
 		sourceUrl: "https://github.com/example/project-gamma",
 		thumbVariant: "graph",
-		slides: [
-			{
-				variant: "graph",
-				caption: "Throughput metrics"
-			},
-			{
-				variant: "blocks",
-				caption: "Service architecture"
-			},
-			{
-				variant: "terminal",
-				caption: "Job queue logs"
-			}
-		],
+		slides: projectScreenshots("Lecture_Workload_Management_System", 5),
 		caseStudy: {
 			overview: "Placeholder overview detailing service boundaries, request lifecycle, and operational requirements.",
 			challenge: "Placeholder challenge describing query latency under burst loads and safe schema evolution.",
@@ -312,7 +273,7 @@ var PROJECTS = [
 		category: "Experiments",
 		year: "2024",
 		role: "Developer & Designer",
-		title: "Project Delta (Placeholder)",
+		title: "Sistem Survey Kepuasan Pelanggan (SSKP) Polinema",
 		description: "Placeholder description for an interactive canvas experiment exploring crisp low-resolution rendering and parallax.",
 		stack: [
 			"Canvas 2D",
@@ -321,20 +282,7 @@ var PROJECTS = [
 		],
 		sourceUrl: "https://github.com/example/project-delta",
 		thumbVariant: "grid",
-		slides: [
-			{
-				variant: "grid",
-				caption: "Pixel layer study"
-			},
-			{
-				variant: "wave",
-				caption: "Frame pacing curve"
-			},
-			{
-				variant: "rail",
-				caption: "Viewport parallax preview"
-			}
-		],
+		slides: projectScreenshots("Sistem_Survey_Kepuasan_Pelanggan_Polinema", 5),
 		caseStudy: {
 			overview: "Placeholder overview explaining the visual study and motion constraints of Project Delta.",
 			challenge: "Placeholder challenge covering crisp integer pixel scaling and steady frame pacing on modest laptops.",
@@ -381,7 +329,7 @@ var EXPERIENCE = [
 			"Deployed and configured the application on an Ubuntu VPS with Nginx and Cloudflare."
 		],
 		stack: [
-			"Laravel",
+			"Laravel 13",
 			"MySQL",
 			"Redis",
 			"Bootstrap",
@@ -713,11 +661,12 @@ function PixelThumbnail($$renderer, $$props) {
 		let activeVariant = derived(() => activeSlide() ? activeSlide().variant : variant);
 		let hasMultiple = derived(() => slides.length > 1);
 		$$renderer.push(`<div class="w-full"><div class="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-2"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div${attr_class(clsx(hasMultiple() ? "h-full w-full px-11 py-1" : "h-full w-full"))}>`);
-		if (activeVariant() === "rail") $$renderer.push(`<!--[0--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="4" y="5" width="56" height="20"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="34" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="6" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="34" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="0" y="27" width="64" height="4"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="26" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="46" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect></svg>`);
-		else if (activeVariant() === "terminal") $$renderer.push(`<!--[1--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="4" width="52" height="28"${attr("fill", PALETTE.mid)}></rect><rect x="8" y="6" width="48" height="4"${attr("fill", PALETTE.bright)}></rect><rect x="8" y="12" width="48" height="18"${attr("fill", PALETTE.dark)}></rect><rect x="12" y="16" width="3" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="15" y="18" width="2" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="12" y="20" width="3" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="20" y="18" width="18" height="2"${attr("fill", PALETTE.light)}></rect><rect x="12" y="24" width="26" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="40" y="24" width="6" height="2"${attr("fill", PALETTE.bright)}></rect></svg>`);
-		else if (activeVariant() === "graph") $$renderer.push(`<!--[2--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="28" width="52" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="10" y="18" width="8" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="22" y="12" width="8" height="16"${attr("fill", PALETTE.light)}></rect><rect x="34" y="15" width="8" height="13"${attr("fill", PALETTE.mid)}></rect><rect x="46" y="7" width="8" height="21"${attr("fill", PALETTE.bright)}></rect><rect x="10" y="18" width="8" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="34" y="15" width="8" height="2"${attr("fill", PALETTE.bright)}></rect></svg>`);
-		else if (activeVariant() === "wave") $$renderer.push(`<!--[3--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="8" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="18" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="28" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="22" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="12" y="16" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="18" y="11" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="24" y="16" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="30" y="22" width="6" height="3"${attr("fill", PALETTE.mid)}></rect><rect x="36" y="19" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="42" y="13" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="48" y="9" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="54" y="14" width="4" height="3"${attr("fill", PALETTE.light)}></rect></svg>`);
-		else if (activeVariant() === "blocks") $$renderer.push(`<!--[4--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="6" width="14" height="10"${attr("fill", PALETTE.bright)}></rect><rect x="25" y="13" width="14" height="10"${attr("fill", PALETTE.light)}></rect><rect x="44" y="6" width="14" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="44" y="20" width="14" height="10"${attr("fill", PALETTE.bright)}></rect><rect x="6" y="20" width="14" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="20" y="10" width="5" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="20" y="24" width="5" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="39" y="10" width="5" height="2"${attr("fill", PALETTE.light)}></rect><rect x="39" y="24" width="5" height="2"${attr("fill", PALETTE.light)}></rect></svg>`);
+		if (activeSlide()?.image) $$renderer.push(`<!--[0--><img${attr("src", activeSlide().image)}${attr("alt", `${labelPrefix} — ${activeSlide().caption}`)} class="h-full w-full object-contain"/>`);
+		else if (activeVariant() === "rail") $$renderer.push(`<!--[1--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="4" y="5" width="56" height="20"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="34" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="6" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="34" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="0" y="27" width="64" height="4"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="26" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="46" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect></svg>`);
+		else if (activeVariant() === "terminal") $$renderer.push(`<!--[2--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="4" width="52" height="28"${attr("fill", PALETTE.mid)}></rect><rect x="8" y="6" width="48" height="4"${attr("fill", PALETTE.bright)}></rect><rect x="8" y="12" width="48" height="18"${attr("fill", PALETTE.dark)}></rect><rect x="12" y="16" width="3" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="15" y="18" width="2" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="12" y="20" width="3" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="20" y="18" width="18" height="2"${attr("fill", PALETTE.light)}></rect><rect x="12" y="24" width="26" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="40" y="24" width="6" height="2"${attr("fill", PALETTE.bright)}></rect></svg>`);
+		else if (activeVariant() === "graph") $$renderer.push(`<!--[3--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="28" width="52" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="10" y="18" width="8" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="22" y="12" width="8" height="16"${attr("fill", PALETTE.light)}></rect><rect x="34" y="15" width="8" height="13"${attr("fill", PALETTE.mid)}></rect><rect x="46" y="7" width="8" height="21"${attr("fill", PALETTE.bright)}></rect><rect x="10" y="18" width="8" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="34" y="15" width="8" height="2"${attr("fill", PALETTE.bright)}></rect></svg>`);
+		else if (activeVariant() === "wave") $$renderer.push(`<!--[4--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="8" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="18" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="28" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="22" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="12" y="16" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="18" y="11" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="24" y="16" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="30" y="22" width="6" height="3"${attr("fill", PALETTE.mid)}></rect><rect x="36" y="19" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="42" y="13" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="48" y="9" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="54" y="14" width="4" height="3"${attr("fill", PALETTE.light)}></rect></svg>`);
+		else if (activeVariant() === "blocks") $$renderer.push(`<!--[5--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="6" width="14" height="10"${attr("fill", PALETTE.bright)}></rect><rect x="25" y="13" width="14" height="10"${attr("fill", PALETTE.light)}></rect><rect x="44" y="6" width="14" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="44" y="20" width="14" height="10"${attr("fill", PALETTE.bright)}></rect><rect x="6" y="20" width="14" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="20" y="10" width="5" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="20" y="24" width="5" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="39" y="10" width="5" height="2"${attr("fill", PALETTE.light)}></rect><rect x="39" y="24" width="5" height="2"${attr("fill", PALETTE.light)}></rect></svg>`);
 		else $$renderer.push(`<!--[-1--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="5" width="16" height="12"${attr("fill", PALETTE.bright)}></rect><rect x="24" y="5" width="16" height="12"${attr("fill", PALETTE.mid)}></rect><rect x="42" y="5" width="16" height="12"${attr("fill", PALETTE.light)}></rect><rect x="6" y="19" width="25" height="12"${attr("fill", PALETTE.light)}></rect><rect x="33" y="19" width="25" height="12"${attr("fill", PALETTE.mid)}></rect><rect x="37" y="23" width="17" height="4"${attr("fill", PALETTE.bright)}></rect></svg>`);
 		$$renderer.push(`<!--]--></div> `);
 		if (hasMultiple()) $$renderer.push(`<!--[0--><button type="button" class="nav-arrow absolute top-1/2 left-2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border-2 text-lg font-bold leading-none transition-colors duration-100 svelte-tiyy3o"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)}${attr("aria-label", `Previous image for ${labelPrefix}`)}>&lt;</button> <button type="button" class="nav-arrow absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border-2 text-lg font-bold leading-none transition-colors duration-100 svelte-tiyy3o"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)}${attr("aria-label", `Next image for ${labelPrefix}`)}>></button> <span class="absolute right-2 bottom-2 border px-1.5 py-1 text-xs font-bold leading-none tracking-[0.04em]"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)} aria-live="polite">${escape_html(safeIndex() + 1)}/${escape_html(total())}</span>`);
@@ -732,7 +681,6 @@ function PixelThumbnail($$renderer, $$props) {
 function ContentPage($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		let { section } = $$props;
-		let activeFilter = "All";
 		let copiedId = null;
 		let slideIndexes = {};
 		function setProjectSlide(projectId, nextIndex) {
@@ -752,16 +700,10 @@ function ContentPage($$renderer, $$props) {
 		}
 		$$renderer.push(`<!--]--></nav></div></header> <main class="pixel-scroll flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8"><div class="mx-auto w-full max-w-6xl"><div class="mb-6 border-b-2 pb-4"${attr_style(`border-color:${PALETTE.mid};`)}><h1 class="m-0 text-3xl font-bold tracking-[0.03em] sm:text-4xl"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(currentMeta().heading)}</h1> <p class="mt-1 mb-0 max-w-2xl text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(currentMeta().subheading)}</p></div> `);
 		if (section === "projects") {
-			$$renderer.push(`<!--[0--><div class="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category"><!--[-->`);
-			const each_array_1 = ensure_array_like(PROJECT_FILTERS);
+			$$renderer.push(`<!--[0--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
+			const each_array_1 = ensure_array_like(filteredProjects());
 			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
-				let filter = each_array_1[$$index_1];
-				$$renderer.push(`<button type="button" class="min-h-[38px] cursor-pointer whitespace-nowrap border-2 px-3 py-1 text-sm font-bold tracking-[0.04em] transition-colors duration-100"${attr_style(`background:${activeFilter === filter ? PALETTE.bright : PALETTE.dark};color:${activeFilter === filter ? PALETTE.dark : PALETTE.light};border-color:${activeFilter === filter ? PALETTE.bright : PALETTE.mid};`)}${attr("aria-pressed", activeFilter === filter)}>${escape_html(filter)}</button>`);
-			}
-			$$renderer.push(`<!--]--></div> <div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
-			const each_array_2 = ensure_array_like(filteredProjects());
-			for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
-				let project = each_array_2[$$index_2];
+				let project = each_array_1[$$index_1];
 				$$renderer.push(`<article class="flex flex-col border-4 p-4"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}>`);
 				PixelThumbnail($$renderer, {
 					variant: project.thumbVariant,
@@ -774,14 +716,14 @@ function ContentPage($$renderer, $$props) {
 			}
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "experience") {
-			$$renderer.push(`<!--[1--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
-			const each_array_3 = ensure_array_like(EXPERIENCE);
-			for (let $$index_4 = 0, $$length = each_array_3.length; $$index_4 < $$length; $$index_4++) {
-				let exp = each_array_3[$$index_4];
+			$$renderer.push(`<!--[1--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><article class="flex min-h-64 items-center justify-center border-4 border-dashed p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><h2 class="m-0 text-2xl font-bold"${attr_style(`color:${PALETTE.mid};`)}>Coming Soon</h2></article> <!--[-->`);
+			const each_array_2 = ensure_array_like(EXPERIENCE);
+			for (let $$index_3 = 0, $$length = each_array_2.length; $$index_3 < $$length; $$index_3++) {
+				let exp = each_array_2[$$index_3];
 				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="flex flex-wrap items-center gap-x-2 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(exp.period)}</span> <span aria-hidden="true">·</span> <span>${escape_html(exp.location)}</span></div> <h2 class="mt-1.5 mb-0.5 text-2xl font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(exp.role)}</h2> <p class="m-0 text-base font-semibold"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(exp.company)}</p> <p class="mt-3 mb-3 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(exp.summary)}</p> <ul class="m-0 flex-1 list-square space-y-1.5 pl-5 text-sm leading-relaxed svelte-1nodsya"${attr_style(`color:${PALETTE.light};`)}><!--[-->`);
-				const each_array_4 = ensure_array_like(exp.highlights);
-				for (let $$index_3 = 0, $$length = each_array_4.length; $$index_3 < $$length; $$index_3++) {
-					let h = each_array_4[$$index_3];
+				const each_array_3 = ensure_array_like(exp.highlights);
+				for (let $$index_2 = 0, $$length = each_array_3.length; $$index_2 < $$length; $$index_2++) {
+					let h = each_array_3[$$index_2];
 					$$renderer.push(`<li>${escape_html(h)}</li>`);
 				}
 				$$renderer.push(`<!--]--></ul> <p class="mt-4 mb-0 border-t-2 pt-3 text-sm"${attr_style(`border-color:${PALETTE.mid};color:${PALETTE.mid};`)}>${escape_html(exp.stack.join(" · "))}</p></article>`);
@@ -789,9 +731,9 @@ function ContentPage($$renderer, $$props) {
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "certifications") {
 			$$renderer.push(`<!--[2--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
-			const each_array_5 = ensure_array_like(CERTIFICATIONS);
-			for (let $$index_5 = 0, $$length = each_array_5.length; $$index_5 < $$length; $$index_5++) {
-				let cert = each_array_5[$$index_5];
+			const each_array_4 = ensure_array_like(CERTIFICATIONS);
+			for (let $$index_4 = 0, $$length = each_array_4.length; $$index_4 < $$length; $$index_4++) {
+				let cert = each_array_4[$$index_4];
 				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="flex flex-wrap items-center gap-x-2 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(cert.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(cert.issuer)}</span></div> <h2 class="mt-1.5 mb-1 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(cert.title)}</h2> `);
 				if (cert.validity) $$renderer.push(`<!--[0--><p class="m-0 text-sm"${attr_style(`color:${PALETTE.mid};`)}>Valid: ${escape_html(cert.validity)}</p>`);
 				else $$renderer.push("<!--[-1-->");
@@ -800,9 +742,9 @@ function ContentPage($$renderer, $$props) {
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "contact") {
 			$$renderer.push(`<!--[3--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
-			const each_array_6 = ensure_array_like(CONTACT_ITEMS);
-			for (let $$index_6 = 0, $$length = each_array_6.length; $$index_6 < $$length; $$index_6++) {
-				let contact = each_array_6[$$index_6];
+			const each_array_5 = ensure_array_like(CONTACT_ITEMS);
+			for (let $$index_5 = 0, $$length = each_array_5.length; $$index_5 < $$length; $$index_5++) {
+				let contact = each_array_5[$$index_5];
 				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><p class="m-0 text-sm font-bold tracking-[0.06em] uppercase"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(contact.label)}</p> <h2 class="mt-1 mb-2 break-all text-2xl font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(contact.value)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(contact.note)}</p> <div class="mt-4 flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><a${attr("href", contact.href)}${attr("target", contact.href.startsWith("http") ? "_blank" : void 0)}${attr("rel", contact.href.startsWith("http") ? "noreferrer" : void 0)} class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>Open</a> `);
 				if (contact.copyable) $$renderer.push(`<!--[0--><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em]"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>${escape_html(copiedId === contact.id ? "Copied" : "Copy")}</button>`);
 				else $$renderer.push("<!--[-1-->");
