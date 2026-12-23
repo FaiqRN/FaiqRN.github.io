@@ -66,108 +66,104 @@ export const MENU_ITEMS: MenuItem[] = [
 	}
 ];
 
-export const PROJECT_FILTERS = ['All', 'Web', 'Systems', 'Tools', 'Experiments'] as const;
-export type ProjectFilter = (typeof PROJECT_FILTERS)[number];
-
 function projectScreenshots(folder: string, count: number): ProjectItem['slides'] {
 	return Array.from({ length: count }, (_, index) => ({
-		variant: 'rail' as const,
-		caption: `Screenshot ${index + 1}`,
+		caption: '',
 		image: `assets/screenshots_project/${folder}/${index + 1}.webp`
 	}));
 }
 
 export const PROJECTS: ProjectItem[] = [
 	{
-		id: 'project-alpha',
+		id: 'project-4',
 		category: 'Web',
+		context: 'Internship',
 		year: '2025',
-		role: 'Lead Developer',
+		role: 'Fullstack Programmer',
 		title: 'MSJ Koperasi Karyawan',
 		description:
-			'Placeholder summary for a responsive web application focused on fast client-side state updates and clean typography.',
-		stack: ['SvelteKit', 'TypeScript', 'CSS'],
-		sourceUrl: 'https://github.com/example/project-alpha',
-		thumbVariant: 'rail',
+			'Design and develop a Laravel-based employee cooperative information system that digitizes loan applications with a rigorous three-step authorization process.',
+		stack: ['Laravel 12', 'MSJ Framework', 'MySql', 'Bootstrap 5/Argon' ,'Katalon Studio', 'GitLab', 'Figma'],
+		sourceUrl: 'https://github.com/reysilvaa/MSJ-Koperasi',
 		slides: projectScreenshots('MSJ-Koperasi', 24),
 		caseStudy: {
 			overview:
-				'Placeholder overview describing the product goals, target users, and overall technical scope of Project Alpha.',
+				'Developed during an internship at PT Multi Spunindo Jaya Tbk together with a colleague to digitize the management of the employee cooperative, which had previously relied on Excel and physical documents.',
 			challenge:
-				'Placeholder challenge note outlining performance targets, layout constraints, or legacy migration requirements.',
+				'The application process requires consistent, multi-level approval. Calculations of installments, interest, cooperative surplus, and payroll deductions must be accurate, well-documented, and easily auditable by the cooperative’s board of directors.',
 			approach:
-				'Placeholder approach detailing modular component boundaries, static pre-rendering, and strict type checking.',
+				'Developed an application using Laravel’s MVC architecture and designed ERDs for the loan, member, approval, repayment, and SHU modules. Implemented RBAC with five roles, dynamic menus, and calculation validation through manual testing and user demos.',
 			outcome:
-				'Placeholder outcome slot for measurable results once real production metrics are ready to publish.'
+				'The system was put into production at the end of the internship period. The cooperative’s processes for the five core administrators and members were digitized, making data compilation and audits faster and more structured.'
 		}
 	},
 	{
-		id: 'project-beta',
-		category: 'Tools',
+		id: 'project-3',
+		category: 'Web',
+		context: 'Freelance',
 		year: '2025',
-		role: 'Creator',
+		role: 'Fullstack Developer',
 		title: 'ZafaSys',
 		description:
-			'Placeholder description for a lightweight command-line utility built to automate repeatable local workflows.',
-		stack: ['TypeScript', 'Node.js', 'CLI'],
-		sourceUrl: 'https://github.com/example/project-beta',
-		thumbVariant: 'terminal',
+			'An MSME distribution information system for managing sales, inventory, partner stores, shipping recommendations, and data-driven performance evaluations',
+		stack: ['Laravel 13', 'MySql', 'Redis', 'Bootstrap 5', 'Tailwind CSS 4', 'Vite', 'Leaflet', 'Wablas', 'Github', 'Nginx', 'Cloudflare', 'Vps Ubuntu'],
+		sourceUrl: 'https://github.com/FaiqRN/zafa-inventory',
 		slides: projectScreenshots('zafasys', 15),
 		caseStudy: {
 			overview:
-				'Placeholder overview describing the command-line tool interface and developer experience goals.',
+				'Developed as a freelance project with a colleague to digitize the distribution of Zafa Kering Kentang’s MSME products to 24 partner stores in Malang City and Malang Regency.',
 			challenge:
-				'Placeholder challenge note covering zero-config execution and predictable error output across platforms.',
+				'The entire record-keeping process is still done manually using paper-based documents, so the information needs to be re-entered into a digital system so that the data can be processed.',
 			approach:
-				'Placeholder approach highlighting pure helper modules, unit test coverage, and minimal dependency footprint.',
+				'Developing a Laravel application with MySQL and Redis for point-of-sale (POS) systems, as well as distribution and inventory management. Implementing EOQ, safety stock, and reorder points for purchase recommendations, as well as content-based and item-based collaborative filtering methods for store ratings.',
 			outcome:
-				'Placeholder outcome summary for adoption or build-time improvements.'
+				'The app has been used by five users since June 2025. The system provides data-driven inventory recommendations, helps reduce the need for manual estimates, and integrates with the WhatsApp API for follow-ups and promotions.'
 		}
 	},
 	{
-		id: 'project-gamma',
-		category: 'Systems',
+		id: 'project-2',
+		category: 'Web',
+		context: 'Campus',
 		year: '2024',
-		role: 'Backend Engineer',
+		role: 'Full-stack Developer',
 		title: 'Lecturer Workload Management System',
 		description:
-			'Placeholder summary for a backend service handling structured payloads, caching layers, and scheduled jobs.',
-		stack: ['Go', 'PostgreSQL', 'Docker'],
-		sourceUrl: 'https://github.com/example/project-gamma',
-		thumbVariant: 'graph',
+			'A web-based system for tracking faculty activities and assisting with workload distribution and performance evaluation using the Simple Additive Weighting (SAW) method.',
+		stack: ['Laravel 10', 'MySql', 'Blade'],
+		sourceUrl: 'https://github.com/FaiqRN/LecturerWorkloadManagementSystem',
 		slides: projectScreenshots('Lecture_Workload_Management_System', 5),
 		caseStudy: {
 			overview:
-				'Placeholder overview detailing service boundaries, request lifecycle, and operational requirements.',
+				'A fifth-semester academic project for the Information Technology Department at the Malang State Polytechnic, designed to track and report on faculty activities in four institutional areas.',
 			challenge:
-				'Placeholder challenge describing query latency under burst loads and safe schema evolution.',
+				'Workload distribution must be supported by structured data and consistent performance comparisons over a specific period.',
 			approach:
-				'Placeholder approach summarizing indexing strategy, graceful shutdowns, and automated integration checks.',
+				'Developed an application based on Laravel, JavaScript, MySQL, and Blade for tracking faculty activities. Implemented the Simple Additive Weighting method to generate performance rankings over a six-month period.',
 			outcome:
-				'Placeholder outcome slot for reliability and latency measurements.'
+				'The system provides activity tracking, workload reporting, and performance rankings that can help make the faculty evaluation process more measurable.'
 		}
 	},
 	{
-		id: 'project-delta',
-		category: 'Experiments',
+		id: 'project-1',
+		category: 'Web',
+		context: 'Campus',
 		year: '2024',
-		role: 'Developer & Designer',
+		role: 'UI/UX Designer & Database Administrator',
 		title: 'Sistem Survey Kepuasan Pelanggan (SSKP) Polinema',
 		description:
-			'Placeholder description for an interactive canvas experiment exploring crisp low-resolution rendering and parallax.',
-		stack: ['Canvas 2D', 'Svelte 5', 'SVG'],
-		sourceUrl: 'https://github.com/example/project-delta',
-		thumbVariant: 'grid',
+			'A customer satisfaction survey system that includes UI/UX design, authentication, survey management, a database, and results analysis.',
+		stack: ['PHP native', 'MySql'],
+		sourceUrl: 'https://github.com/FaiqRN/SistemSurveyKepuasanPelangganPolinema',
 		slides: projectScreenshots('Sistem_Survey_Kepuasan_Pelanggan_Polinema', 5),
 		caseStudy: {
 			overview:
-				'Placeholder overview explaining the visual study and motion constraints of Project Delta.',
+				'A fourth-semester academic project for the Information Technology Department at the Malang State Polytechnic, designed to design and build a customer satisfaction survey workflow.',
 			challenge:
-				'Placeholder challenge covering crisp integer pixel scaling and steady frame pacing on modest laptops.',
+				'The system requires a user-friendly survey interface as well as a database structure capable of supporting authentication, question management, and response analysis.',
 			approach:
-				'Placeholder approach covering transform-only animations, visibility pausing, and reduced-motion fallbacks.',
+				'Designing user interfaces and user flows in Figma, then managing a MySQL database and building authentication and survey management features using Native PHP.',
 			outcome:
-				'Placeholder outcome slot for design takeaways and reusable patterns.'
+				'Develop structured prototypes and survey platforms that facilitate the management of questions as well as the collection and analysis of customer satisfaction results.'
 		}
 	}
 ];

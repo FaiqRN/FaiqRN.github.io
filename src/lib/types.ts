@@ -12,17 +12,17 @@ export interface MenuItem {
 	subheading: string;
 }
 
-export type ThumbVariant = 'terminal' | 'grid' | 'rail' | 'graph' | 'wave' | 'blocks';
-
 export interface ProjectSlide {
-	variant: ThumbVariant;
 	caption: string;
 	image?: string;
 }
 
+export type ProjectContext = 'Internship' | 'Freelance' | 'Campus';
+
 export interface ProjectItem {
 	id: string;
 	category: 'Web' | 'Systems' | 'Tools' | 'Experiments';
+	context: ProjectContext;
 	year: string;
 	role: string;
 	title: string;
@@ -35,7 +35,6 @@ export interface ProjectItem {
 		approach: string;
 		outcome: string;
 	};
-	thumbVariant: ThumbVariant;
 	slides: ProjectSlide[];
 }
 

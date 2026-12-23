@@ -196,98 +196,106 @@ var MENU_ITEMS = [
 ];
 function projectScreenshots(folder, count) {
 	return Array.from({ length: count }, (_, index) => ({
-		variant: "rail",
-		caption: `Screenshot ${index + 1}`,
+		caption: "",
 		image: `assets/screenshots_project/${folder}/${index + 1}.webp`
 	}));
 }
 var PROJECTS = [
 	{
-		id: "project-alpha",
+		id: "project-4",
 		category: "Web",
+		context: "Internship",
 		year: "2025",
-		role: "Lead Developer",
+		role: "Fullstack Programmer",
 		title: "MSJ Koperasi Karyawan",
-		description: "Placeholder summary for a responsive web application focused on fast client-side state updates and clean typography.",
+		description: "Design and develop a Laravel-based employee cooperative information system that digitizes loan applications with a rigorous three-step authorization process.",
 		stack: [
-			"SvelteKit",
-			"TypeScript",
-			"CSS"
+			"Laravel 12",
+			"MSJ Framework",
+			"MySql",
+			"Bootstrap 5/Argon",
+			"Katalon Studio",
+			"GitLab",
+			"Figma"
 		],
-		sourceUrl: "https://github.com/example/project-alpha",
-		thumbVariant: "rail",
+		sourceUrl: "https://github.com/reysilvaa/MSJ-Koperasi",
 		slides: projectScreenshots("MSJ-Koperasi", 24),
 		caseStudy: {
-			overview: "Placeholder overview describing the product goals, target users, and overall technical scope of Project Alpha.",
-			challenge: "Placeholder challenge note outlining performance targets, layout constraints, or legacy migration requirements.",
-			approach: "Placeholder approach detailing modular component boundaries, static pre-rendering, and strict type checking.",
-			outcome: "Placeholder outcome slot for measurable results once real production metrics are ready to publish."
+			overview: "Developed during an internship at PT Multi Spunindo Jaya Tbk together with a colleague to digitize the management of the employee cooperative, which had previously relied on Excel and physical documents.",
+			challenge: "The application process requires consistent, multi-level approval. Calculations of installments, interest, cooperative surplus, and payroll deductions must be accurate, well-documented, and easily auditable by the cooperative’s board of directors.",
+			approach: "Developed an application using Laravel’s MVC architecture and designed ERDs for the loan, member, approval, repayment, and SHU modules. Implemented RBAC with five roles, dynamic menus, and calculation validation through manual testing and user demos.",
+			outcome: "The system was put into production at the end of the internship period. The cooperative’s processes for the five core administrators and members were digitized, making data compilation and audits faster and more structured."
 		}
 	},
 	{
-		id: "project-beta",
-		category: "Tools",
+		id: "project-3",
+		category: "Web",
+		context: "Freelance",
 		year: "2025",
-		role: "Creator",
+		role: "Fullstack Developer",
 		title: "ZafaSys",
-		description: "Placeholder description for a lightweight command-line utility built to automate repeatable local workflows.",
+		description: "An MSME distribution information system for managing sales, inventory, partner stores, shipping recommendations, and data-driven performance evaluations",
 		stack: [
-			"TypeScript",
-			"Node.js",
-			"CLI"
+			"Laravel 13",
+			"MySql",
+			"Redis",
+			"Bootstrap 5",
+			"Tailwind CSS 4",
+			"Vite",
+			"Leaflet",
+			"Wablas",
+			"Github",
+			"Nginx",
+			"Cloudflare",
+			"Vps Ubuntu"
 		],
-		sourceUrl: "https://github.com/example/project-beta",
-		thumbVariant: "terminal",
+		sourceUrl: "https://github.com/FaiqRN/zafa-inventory",
 		slides: projectScreenshots("zafasys", 15),
 		caseStudy: {
-			overview: "Placeholder overview describing the command-line tool interface and developer experience goals.",
-			challenge: "Placeholder challenge note covering zero-config execution and predictable error output across platforms.",
-			approach: "Placeholder approach highlighting pure helper modules, unit test coverage, and minimal dependency footprint.",
-			outcome: "Placeholder outcome summary for adoption or build-time improvements."
+			overview: "Developed as a freelance project with a colleague to digitize the distribution of Zafa Kering Kentang’s MSME products to 24 partner stores in Malang City and Malang Regency.",
+			challenge: "The entire record-keeping process is still done manually using paper-based documents, so the information needs to be re-entered into a digital system so that the data can be processed.",
+			approach: "Developing a Laravel application with MySQL and Redis for point-of-sale (POS) systems, as well as distribution and inventory management. Implementing EOQ, safety stock, and reorder points for purchase recommendations, as well as content-based and item-based collaborative filtering methods for store ratings.",
+			outcome: "The app has been used by five users since June 2025. The system provides data-driven inventory recommendations, helps reduce the need for manual estimates, and integrates with the WhatsApp API for follow-ups and promotions."
 		}
 	},
 	{
-		id: "project-gamma",
-		category: "Systems",
+		id: "project-2",
+		category: "Web",
+		context: "Campus",
 		year: "2024",
-		role: "Backend Engineer",
+		role: "Full-stack Developer",
 		title: "Lecturer Workload Management System",
-		description: "Placeholder summary for a backend service handling structured payloads, caching layers, and scheduled jobs.",
+		description: "A web-based system for tracking faculty activities and assisting with workload distribution and performance evaluation using the Simple Additive Weighting (SAW) method.",
 		stack: [
-			"Go",
-			"PostgreSQL",
-			"Docker"
+			"Laravel 10",
+			"MySql",
+			"Blade"
 		],
-		sourceUrl: "https://github.com/example/project-gamma",
-		thumbVariant: "graph",
+		sourceUrl: "https://github.com/FaiqRN/LecturerWorkloadManagementSystem",
 		slides: projectScreenshots("Lecture_Workload_Management_System", 5),
 		caseStudy: {
-			overview: "Placeholder overview detailing service boundaries, request lifecycle, and operational requirements.",
-			challenge: "Placeholder challenge describing query latency under burst loads and safe schema evolution.",
-			approach: "Placeholder approach summarizing indexing strategy, graceful shutdowns, and automated integration checks.",
-			outcome: "Placeholder outcome slot for reliability and latency measurements."
+			overview: "A fifth-semester academic project for the Information Technology Department at the Malang State Polytechnic, designed to track and report on faculty activities in four institutional areas.",
+			challenge: "Workload distribution must be supported by structured data and consistent performance comparisons over a specific period.",
+			approach: "Developed an application based on Laravel, JavaScript, MySQL, and Blade for tracking faculty activities. Implemented the Simple Additive Weighting method to generate performance rankings over a six-month period.",
+			outcome: "The system provides activity tracking, workload reporting, and performance rankings that can help make the faculty evaluation process more measurable."
 		}
 	},
 	{
-		id: "project-delta",
-		category: "Experiments",
+		id: "project-1",
+		category: "Web",
+		context: "Campus",
 		year: "2024",
-		role: "Developer & Designer",
+		role: "UI/UX Designer & Database Administrator",
 		title: "Sistem Survey Kepuasan Pelanggan (SSKP) Polinema",
-		description: "Placeholder description for an interactive canvas experiment exploring crisp low-resolution rendering and parallax.",
-		stack: [
-			"Canvas 2D",
-			"Svelte 5",
-			"SVG"
-		],
-		sourceUrl: "https://github.com/example/project-delta",
-		thumbVariant: "grid",
+		description: "A customer satisfaction survey system that includes UI/UX design, authentication, survey management, a database, and results analysis.",
+		stack: ["PHP native", "MySql"],
+		sourceUrl: "https://github.com/FaiqRN/SistemSurveyKepuasanPelangganPolinema",
 		slides: projectScreenshots("Sistem_Survey_Kepuasan_Pelanggan_Polinema", 5),
 		caseStudy: {
-			overview: "Placeholder overview explaining the visual study and motion constraints of Project Delta.",
-			challenge: "Placeholder challenge covering crisp integer pixel scaling and steady frame pacing on modest laptops.",
-			approach: "Placeholder approach covering transform-only animations, visibility pausing, and reduced-motion fallbacks.",
-			outcome: "Placeholder outcome slot for design takeaways and reusable patterns."
+			overview: "A fourth-semester academic project for the Information Technology Department at the Malang State Polytechnic, designed to design and build a customer satisfaction survey workflow.",
+			challenge: "The system requires a user-friendly survey interface as well as a database structure capable of supporting authentication, question management, and response analysis.",
+			approach: "Designing user interfaces and user flows in Figma, then managing a MySQL database and building authentication and survey management features using Native PHP.",
+			outcome: "Develop structured prototypes and survey platforms that facilitate the management of questions as well as the collection and analysis of customer satisfaction results."
 		}
 	}
 ];
@@ -654,25 +662,19 @@ function Modal($$renderer, $$props) {
 // src/lib/components/PixelThumbnail.svelte
 function PixelThumbnail($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		let { variant, slides = [], index = 0, labelPrefix = "Project", onIndexChange } = $$props;
+		let { slides = [], index = 0, labelPrefix = "Project", onIndexChange } = $$props;
 		let total = derived(() => slides.length > 0 ? slides.length : 1);
 		let safeIndex = derived(() => (index % total() + total()) % total());
 		let activeSlide = derived(() => slides.length > 0 ? slides[safeIndex()] : null);
-		let activeVariant = derived(() => activeSlide() ? activeSlide().variant : variant);
 		let hasMultiple = derived(() => slides.length > 1);
 		$$renderer.push(`<div class="w-full"><div class="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-2"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div${attr_class(clsx(hasMultiple() ? "h-full w-full px-11 py-1" : "h-full w-full"))}>`);
 		if (activeSlide()?.image) $$renderer.push(`<!--[0--><img${attr("src", activeSlide().image)}${attr("alt", `${labelPrefix} — ${activeSlide().caption}`)} class="h-full w-full object-contain"/>`);
-		else if (activeVariant() === "rail") $$renderer.push(`<!--[1--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="4" y="5" width="56" height="20"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="34" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="6" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="34" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="0" y="27" width="64" height="4"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="26" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="46" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect></svg>`);
-		else if (activeVariant() === "terminal") $$renderer.push(`<!--[2--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="4" width="52" height="28"${attr("fill", PALETTE.mid)}></rect><rect x="8" y="6" width="48" height="4"${attr("fill", PALETTE.bright)}></rect><rect x="8" y="12" width="48" height="18"${attr("fill", PALETTE.dark)}></rect><rect x="12" y="16" width="3" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="15" y="18" width="2" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="12" y="20" width="3" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="20" y="18" width="18" height="2"${attr("fill", PALETTE.light)}></rect><rect x="12" y="24" width="26" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="40" y="24" width="6" height="2"${attr("fill", PALETTE.bright)}></rect></svg>`);
-		else if (activeVariant() === "graph") $$renderer.push(`<!--[3--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="28" width="52" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="10" y="18" width="8" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="22" y="12" width="8" height="16"${attr("fill", PALETTE.light)}></rect><rect x="34" y="15" width="8" height="13"${attr("fill", PALETTE.mid)}></rect><rect x="46" y="7" width="8" height="21"${attr("fill", PALETTE.bright)}></rect><rect x="10" y="18" width="8" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="34" y="15" width="8" height="2"${attr("fill", PALETTE.bright)}></rect></svg>`);
-		else if (activeVariant() === "wave") $$renderer.push(`<!--[4--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="8" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="18" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="28" width="52" height="1"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="22" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="12" y="16" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="18" y="11" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="24" y="16" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="30" y="22" width="6" height="3"${attr("fill", PALETTE.mid)}></rect><rect x="36" y="19" width="6" height="3"${attr("fill", PALETTE.light)}></rect><rect x="42" y="13" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="48" y="9" width="6" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="54" y="14" width="4" height="3"${attr("fill", PALETTE.light)}></rect></svg>`);
-		else if (activeVariant() === "blocks") $$renderer.push(`<!--[5--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="6" width="14" height="10"${attr("fill", PALETTE.bright)}></rect><rect x="25" y="13" width="14" height="10"${attr("fill", PALETTE.light)}></rect><rect x="44" y="6" width="14" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="44" y="20" width="14" height="10"${attr("fill", PALETTE.bright)}></rect><rect x="6" y="20" width="14" height="10"${attr("fill", PALETTE.mid)}></rect><rect x="20" y="10" width="5" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="20" y="24" width="5" height="2"${attr("fill", PALETTE.mid)}></rect><rect x="39" y="10" width="5" height="2"${attr("fill", PALETTE.light)}></rect><rect x="39" y="24" width="5" height="2"${attr("fill", PALETTE.light)}></rect></svg>`);
-		else $$renderer.push(`<!--[-1--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="6" y="5" width="16" height="12"${attr("fill", PALETTE.bright)}></rect><rect x="24" y="5" width="16" height="12"${attr("fill", PALETTE.mid)}></rect><rect x="42" y="5" width="16" height="12"${attr("fill", PALETTE.light)}></rect><rect x="6" y="19" width="25" height="12"${attr("fill", PALETTE.light)}></rect><rect x="33" y="19" width="25" height="12"${attr("fill", PALETTE.mid)}></rect><rect x="37" y="23" width="17" height="4"${attr("fill", PALETTE.bright)}></rect></svg>`);
+		else $$renderer.push(`<!--[-1--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="4" y="5" width="56" height="20"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="34" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="6" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="34" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="0" y="27" width="64" height="4"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="26" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="46" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect></svg>`);
 		$$renderer.push(`<!--]--></div> `);
 		if (hasMultiple()) $$renderer.push(`<!--[0--><button type="button" class="nav-arrow absolute top-1/2 left-2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border-2 text-lg font-bold leading-none transition-colors duration-100 svelte-tiyy3o"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)}${attr("aria-label", `Previous image for ${labelPrefix}`)}>&lt;</button> <button type="button" class="nav-arrow absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border-2 text-lg font-bold leading-none transition-colors duration-100 svelte-tiyy3o"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)}${attr("aria-label", `Next image for ${labelPrefix}`)}>></button> <span class="absolute right-2 bottom-2 border px-1.5 py-1 text-xs font-bold leading-none tracking-[0.04em]"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)} aria-live="polite">${escape_html(safeIndex() + 1)}/${escape_html(total())}</span>`);
 		else $$renderer.push("<!--[-1-->");
 		$$renderer.push(`<!--]--></div> `);
-		if (activeSlide()) $$renderer.push(`<!--[0--><p class="mt-1.5 mb-0 text-xs tracking-[0.03em]"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(activeSlide().caption)}</p>`);
+		if (activeSlide()?.caption) $$renderer.push(`<!--[0--><p class="mt-1.5 mb-0 text-xs tracking-[0.03em]"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(activeSlide().caption)}</p>`);
 		else $$renderer.push("<!--[-1-->");
 		$$renderer.push(`<!--]--></div>`);
 	});
@@ -690,7 +692,6 @@ function ContentPage($$renderer, $$props) {
 			};
 		}
 		let currentMeta = derived(() => MENU_ITEMS.find((m) => m.id === section) ?? MENU_ITEMS[0]);
-		let filteredProjects = derived(() => PROJECTS);
 		let selectedProject = derived(() => appState.selectedProjectId ? PROJECTS.find((p) => p.id === appState.selectedProjectId) ?? null : null);
 		$$renderer.push(`<div class="fixed inset-0 z-30 flex flex-col overflow-hidden" style="background:rgba(36, 39, 43, 0.88);" data-testid="content-page"${attr("data-section", section)}><header class="shrink-0 border-b-4 px-3 py-3 sm:px-6"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3"><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3 py-1.5 text-sm font-bold tracking-[0.06em] transition-colors duration-100 sm:text-base"${attr_style(`background:${PALETTE.mid};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>BACK [ESC]</button> <nav aria-label="Content tabs" class="flex flex-wrap items-center gap-1.5 sm:gap-2"><!--[-->`);
 		const each_array = ensure_array_like(MENU_ITEMS);
@@ -701,18 +702,17 @@ function ContentPage($$renderer, $$props) {
 		$$renderer.push(`<!--]--></nav></div></header> <main class="pixel-scroll flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8"><div class="mx-auto w-full max-w-6xl"><div class="mb-6 border-b-2 pb-4"${attr_style(`border-color:${PALETTE.mid};`)}><h1 class="m-0 text-3xl font-bold tracking-[0.03em] sm:text-4xl"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(currentMeta().heading)}</h1> <p class="mt-1 mb-0 max-w-2xl text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(currentMeta().subheading)}</p></div> `);
 		if (section === "projects") {
 			$$renderer.push(`<!--[0--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
-			const each_array_1 = ensure_array_like(filteredProjects());
+			const each_array_1 = ensure_array_like(PROJECTS);
 			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
 				let project = each_array_1[$$index_1];
 				$$renderer.push(`<article class="flex flex-col border-4 p-4"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}>`);
 				PixelThumbnail($$renderer, {
-					variant: project.thumbVariant,
 					slides: project.slides,
 					index: slideIndexes[project.id] ?? 0,
 					labelPrefix: project.title,
 					onIndexChange: (next) => setProjectSlide(project.id, next)
 				});
-				$$renderer.push(`<!----> <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(project.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.category)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.role)}</span></div> <h2 class="mt-1.5 mb-2 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(project.title)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(project.description)}</p> <p class="mt-3 mb-4 text-sm tracking-[0.02em]"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(project.stack.join(" · "))}</p> <div class="mt-auto flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] transition-colors duration-100"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>Case study</button> <a${attr("href", project.sourceUrl)} target="_blank" rel="noreferrer" class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>Source</a></div></article>`);
+				$$renderer.push(`<!----> <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(project.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.category)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.context)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.role)}</span></div> <h2 class="mt-1.5 mb-2 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(project.title)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(project.description)}</p> <p class="mt-3 mb-4 text-sm tracking-[0.02em]"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(project.stack.join(" · "))}</p> <div class="mt-auto flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] transition-colors duration-100"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>Case study</button> <a${attr("href", project.sourceUrl)} target="_blank" rel="noreferrer" class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>Source</a></div></article>`);
 			}
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "experience") {
@@ -756,14 +756,13 @@ function ContentPage($$renderer, $$props) {
 		Modal($$renderer, {
 			open: selectedProject() !== null,
 			title: selectedProject()?.title ?? "",
-			kicker: selectedProject() ? `${selectedProject().year} · ${selectedProject().category} · ${selectedProject().role}` : "",
+			kicker: selectedProject() ? `${selectedProject().year} · ${selectedProject().category} · ${selectedProject().context} · ${selectedProject().role}` : "",
 			onClose: () => appState.selectedProjectId = null,
 			maxWidthClass: "max-w-2xl",
 			children: ($$renderer) => {
 				if (selectedProject()) {
 					$$renderer.push(`<!--[0--><div class="space-y-4">`);
 					PixelThumbnail($$renderer, {
-						variant: selectedProject().thumbVariant,
 						slides: selectedProject().slides,
 						index: slideIndexes[selectedProject().id] ?? 0,
 						labelPrefix: selectedProject().title,

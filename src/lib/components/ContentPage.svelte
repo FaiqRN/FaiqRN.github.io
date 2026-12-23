@@ -5,9 +5,7 @@
 		CONTACT_ITEMS,
 		EXPERIENCE,
 		MENU_ITEMS,
-		PROJECTS,
-		PROJECT_FILTERS,
-		type ProjectFilter
+		PROJECTS
 	} from '$lib/data';
 	import { PALETTE } from '$lib/sceneLayout';
 	import { appState } from '$lib/state.svelte';
@@ -21,7 +19,6 @@
 
 	let { section }: Props = $props();
 
-	let activeFilter = $state<ProjectFilter>('All');
 	let copiedId = $state<string | null>(null);
 	let backBtn = $state<HTMLButtonElement | null>(null);
 	let slideIndexes = $state<Record<string, number>>({});
@@ -31,10 +28,6 @@
 	}
 
 	let currentMeta = $derived(MENU_ITEMS.find((m) => m.id === section) ?? MENU_ITEMS[0]);
-
-	let filteredProjects = $derived(
-		activeFilter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter)
-	);
 
 	let selectedProject = $derived(
 		appState.selectedProjectId
@@ -64,7 +57,6 @@
 
 	$effect(() => {
 		if (section) {
-			activeFilter = 'All';
 			queueMicrotask(() => backBtn?.focus());
 		}
 	});
@@ -131,35 +123,14 @@
 			</div>
 
 			{#if section === 'projects'}
-				<!--
-				<div
-					class="mb-6 flex flex-wrap items-center gap-2"
-					role="group"
-					aria-label="Filter projects by category"
-				>
-					{#each PROJECT_FILTERS as filter (filter)}
-						<button
-							type="button"
-							class="min-h-[38px] cursor-pointer whitespace-nowrap border-2 px-3 py-1 text-sm font-bold tracking-[0.04em] transition-colors duration-100"
-							style={`background:${activeFilter === filter ? PALETTE.bright : PALETTE.dark};color:${activeFilter === filter ? PALETTE.dark : PALETTE.light};border-color:${activeFilter === filter ? PALETTE.bright : PALETTE.mid};`}
-							aria-pressed={activeFilter === filter}
-							onclick={() => (activeFilter = filter)}
-						>
-							{filter}
-						</button>
-					{/each}
-				</div>
-				-->
-
 				<!-- 2-column card grid (1 column on mobile) -->
 				<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-					{#each filteredProjects as project (project.id)}
+					{#each PROJECTS as project (project.id)}
 						<article
 							class="flex flex-col border-4 p-4"
 							style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
 						>
 							<PixelThumbnail
-								variant={project.thumbVariant}
 								slides={project.slides}
 								index={slideIndexes[project.id] ?? 0}
 								labelPrefix={project.title}
@@ -170,6 +141,8 @@
 								<span>{project.year}</span>
 								<span aria-hidden="true">·</span>
 								<span>{project.category}</span>
+								<span aria-hidden="true">·</span>
+								<span>{project.context}</span>
 								<span aria-hidden="true">·</span>
 								<span>{project.role}</span>
 							</div>
@@ -334,14 +307,13 @@
 <Modal
 	open={selectedProject !== null}
 	title={selectedProject?.title ?? ''}
-	kicker={selectedProject ? `${selectedProject.year} · ${selectedProject.category} · ${selectedProject.role}` : ''}
+	kicker={selectedProject ? `${selectedProject.year} · ${selectedProject.category} · ${selectedProject.context} · ${selectedProject.role}` : ''}
 	onClose={() => (appState.selectedProjectId = null)}
 	maxWidthClass="max-w-2xl"
 >
 	{#if selectedProject}
 		<div class="space-y-4">
 			<PixelThumbnail
-				variant={selectedProject.thumbVariant}
 				slides={selectedProject.slides}
 				index={slideIndexes[selectedProject.id] ?? 0}
 				labelPrefix={selectedProject.title}
