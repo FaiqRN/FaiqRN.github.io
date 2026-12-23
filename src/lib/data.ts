@@ -21,10 +21,10 @@ export const MENU_ITEMS: MenuItem[] = [
 		id: 'projects',
 		label: 'PROJECTS',
 		shortSummary: [
-			'[01] Project Alpha — Web App',
-			'[02] Project Beta — CLI Tool',
-			'[03] Project Gamma — API Service',
-			'[04] Project Delta — UI System'
+			'[01] MSJ Koperasi Karyawan',
+			'[02] ZafaSys',
+			'[03] Lecturer Workload Management',
+			'[04] SSKP Polinema'
 		],
 		heading: 'Selected Projects',
 		subheading:

@@ -127,7 +127,7 @@
 				<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
 					{#each PROJECTS as project (project.id)}
 						<article
-							class="flex flex-col border-4 p-4"
+							class="project-card flex flex-col border-4 p-4"
 							style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
 						>
 							<PixelThumbnail
@@ -162,7 +162,7 @@
 							<div class="mt-auto flex flex-wrap items-center gap-3 border-t-2 pt-3" style={`border-color:${PALETTE.mid};`}>
 								<button
 									type="button"
-									class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] transition-colors duration-100"
+									class="project-action-primary min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] transition-colors duration-100"
 									style={`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`}
 									onclick={() => (appState.selectedProjectId = project.id)}
 								>
@@ -172,7 +172,7 @@
 									href={project.sourceUrl}
 									target="_blank"
 									rel="noreferrer"
-									class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100"
+									class="project-action-secondary inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100"
 									style={`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`}
 								>
 									Source
@@ -295,6 +295,7 @@
 									</button>
 								{/if}
 							</div>
+
 						</article>
 					{/each}
 				</div>
@@ -302,6 +303,7 @@
 		</div>
 	</main>
 </div>
+
 
 <!-- Case study modal for selected project -->
 <Modal
@@ -356,5 +358,42 @@
 <style>
 	.list-square {
 		list-style-type: square;
+	}
+
+	.project-card {
+		border-radius: 0;
+		transition:
+			border-color 100ms ease,
+			box-shadow 100ms ease,
+			transform 100ms ease;
+	}
+
+	.project-card:hover,
+	.project-card:focus-within {
+		border-color: var(--c-bright) !important;
+		box-shadow: inset 0 0 0 2px var(--c-mid);
+		transform: translateY(-2px);
+	}
+
+	.project-action-primary:hover,
+	.project-action-secondary:hover {
+		background-color: var(--c-mid) !important;
+		color: var(--c-dark) !important;
+		border-color: var(--c-bright) !important;
+	}
+
+	.project-action-secondary:hover {
+		background-color: var(--c-bright) !important;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.project-card {
+			transition: none;
+		}
+
+		.project-card:hover,
+		.project-card:focus-within {
+			transform: none;
+		}
 	}
 </style>

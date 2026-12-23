@@ -151,10 +151,10 @@ var MENU_ITEMS = [
 		id: "projects",
 		label: "PROJECTS",
 		shortSummary: [
-			"[01] Project Alpha — Web App",
-			"[02] Project Beta — CLI Tool",
-			"[03] Project Gamma — API Service",
-			"[04] Project Delta — UI System"
+			"[01] MSJ Koperasi Karyawan",
+			"[02] ZafaSys",
+			"[03] Lecturer Workload Management",
+			"[04] SSKP Polinema"
 		],
 		heading: "Selected Projects",
 		subheading: "A selection of web applications for cooperative operations, inventory optimization, lecturer workload management, and customer satisfaction surveys."
@@ -668,7 +668,7 @@ function PixelThumbnail($$renderer, $$props) {
 		let activeSlide = derived(() => slides.length > 0 ? slides[safeIndex()] : null);
 		let hasMultiple = derived(() => slides.length > 1);
 		$$renderer.push(`<div class="w-full"><div class="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-2"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div${attr_class(clsx(hasMultiple() ? "h-full w-full px-11 py-1" : "h-full w-full"))}>`);
-		if (activeSlide()?.image) $$renderer.push(`<!--[0--><img${attr("src", activeSlide().image)}${attr("alt", `${labelPrefix} — ${activeSlide().caption}`)} class="h-full w-full object-contain"/>`);
+		if (activeSlide()?.image) $$renderer.push(`<!--[0--><img${attr("src", activeSlide().image)}${attr("alt", `${labelPrefix} — ${activeSlide().caption}`)} class="project-thumbnail h-full w-full object-contain svelte-tiyy3o"/>`);
 		else $$renderer.push(`<!--[-1--><svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="64" height="36"${attr("fill", PALETTE.dark)}></rect><rect x="4" y="5" width="56" height="20"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="34" y="7" width="24" height="16"${attr("fill", PALETTE.light)}></rect><rect x="6" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="34" y="13" width="24" height="2"${attr("fill", PALETTE.bright)}></rect><rect x="0" y="27" width="64" height="4"${attr("fill", PALETTE.mid)}></rect><rect x="6" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="26" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect><rect x="46" y="31" width="12" height="3"${attr("fill", PALETTE.bright)}></rect></svg>`);
 		$$renderer.push(`<!--]--></div> `);
 		if (hasMultiple()) $$renderer.push(`<!--[0--><button type="button" class="nav-arrow absolute top-1/2 left-2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border-2 text-lg font-bold leading-none transition-colors duration-100 svelte-tiyy3o"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)}${attr("aria-label", `Previous image for ${labelPrefix}`)}>&lt;</button> <button type="button" class="nav-arrow absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center border-2 text-lg font-bold leading-none transition-colors duration-100 svelte-tiyy3o"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)}${attr("aria-label", `Next image for ${labelPrefix}`)}>></button> <span class="absolute right-2 bottom-2 border px-1.5 py-1 text-xs font-bold leading-none tracking-[0.04em]"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};color:${PALETTE.bright};`)} aria-live="polite">${escape_html(safeIndex() + 1)}/${escape_html(total())}</span>`);
@@ -705,14 +705,14 @@ function ContentPage($$renderer, $$props) {
 			const each_array_1 = ensure_array_like(PROJECTS);
 			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
 				let project = each_array_1[$$index_1];
-				$$renderer.push(`<article class="flex flex-col border-4 p-4"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}>`);
+				$$renderer.push(`<article class="project-card flex flex-col border-4 p-4 svelte-1nodsya"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}>`);
 				PixelThumbnail($$renderer, {
 					slides: project.slides,
 					index: slideIndexes[project.id] ?? 0,
 					labelPrefix: project.title,
 					onIndexChange: (next) => setProjectSlide(project.id, next)
 				});
-				$$renderer.push(`<!----> <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(project.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.category)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.context)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.role)}</span></div> <h2 class="mt-1.5 mb-2 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(project.title)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(project.description)}</p> <p class="mt-3 mb-4 text-sm tracking-[0.02em]"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(project.stack.join(" · "))}</p> <div class="mt-auto flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] transition-colors duration-100"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>Case study</button> <a${attr("href", project.sourceUrl)} target="_blank" rel="noreferrer" class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>Source</a></div></article>`);
+				$$renderer.push(`<!----> <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(project.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.category)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.context)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.role)}</span></div> <h2 class="mt-1.5 mb-2 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(project.title)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(project.description)}</p> <p class="mt-3 mb-4 text-sm tracking-[0.02em]"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(project.stack.join(" · "))}</p> <div class="mt-auto flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><button type="button" class="project-action-primary min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] transition-colors duration-100 svelte-1nodsya"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>Case study</button> <a${attr("href", project.sourceUrl)} target="_blank" rel="noreferrer" class="project-action-secondary inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100 svelte-1nodsya"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>Source</a></div></article>`);
 			}
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "experience") {

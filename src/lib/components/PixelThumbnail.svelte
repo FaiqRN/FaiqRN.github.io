@@ -33,7 +33,7 @@
 			<img
 				src={activeSlide.image}
 				alt={`${labelPrefix} — ${activeSlide.caption}`}
-				class="h-full w-full object-contain"
+				class="project-thumbnail h-full w-full object-contain"
 			/>
 		{:else}
 			<svg viewBox="0 0 64 36" class="pixelated h-full w-full" shape-rendering="crispEdges" aria-hidden="true">
@@ -97,5 +97,23 @@
 		background-color: var(--c-bright) !important;
 		color: var(--c-dark) !important;
 		border-color: var(--c-bright) !important;
+	}
+
+	.project-thumbnail {
+		transition: transform 140ms ease;
+	}
+
+	.project-thumbnail:hover {
+		transform: scale(1.015);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.project-thumbnail {
+			transition: none;
+		}
+
+		.project-thumbnail:hover {
+			transform: none;
+		}
 	}
 </style>
