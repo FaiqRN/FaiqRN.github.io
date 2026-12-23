@@ -33,6 +33,9 @@
 			<img
 				src={activeSlide.image}
 				alt={`${labelPrefix} — ${activeSlide.caption}`}
+				draggable="false"
+				oncontextmenu={(event) => event.preventDefault()}
+				ondragstart={(event) => event.preventDefault()}
 				class="project-thumbnail h-full w-full object-contain"
 			/>
 		{:else}

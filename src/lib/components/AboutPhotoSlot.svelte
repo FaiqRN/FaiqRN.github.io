@@ -16,7 +16,14 @@
 		style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
 	>
 		{#if src}
-			<img {src} {alt} class="block h-full w-full object-cover" />
+			<img
+				{src}
+				{alt}
+				draggable="false"
+				oncontextmenu={(event) => event.preventDefault()}
+				ondragstart={(event) => event.preventDefault()}
+				class="block h-full w-full object-cover"
+			/>
 		{:else}
 			<div
 				class="flex h-full w-full flex-col items-center justify-center gap-2 p-2 select-none"
