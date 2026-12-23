@@ -35,6 +35,15 @@
 	});
 </script>
 
+<main>
+	<h1 class="sr-only">Faiq Ramzy Nabighah - Full-Stack Developer Portfolio</h1>
+	<p class="sr-only">
+		Faiq Ramzy Nabighah is a full-stack developer from Malang, Indonesia, specializing in Laravel,
+		web application development, information systems, requirements analysis, database design,
+		testing, deployment, and implementation.
+	</p>
+</main>
+
 <Scene bind:this={sceneRef} />
 
 {#if appState.activeSection}

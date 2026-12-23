@@ -57,7 +57,6 @@ export const MENU_ITEMS: MenuItem[] = [
 		label: 'CONTACT',
 		shortSummary: [
 			'Email: faiqramzynabighah3014@gmail.com',
-			'Phone: 0812-3266-006',
 			'GitHub: github.com/FaiqRN',
 			'LinkedIn: linkedin.com/in/faiqramzynabighah'
 		],
@@ -253,14 +252,6 @@ export const CONTACT_ITEMS: ContactItem[] = [
 		value: 'faiqramzynabighah3014@gmail.com',
 		href: 'mailto:faiqramzynabighah3014@gmail.com',
 		note: 'Reach out about information technology opportunities, collaborations, or freelance projects.',
-		copyable: true
-	},
-	{
-		id: 'phone',
-		label: 'Phone',
-		value: '0812-3266-006',
-		href: 'https://wa.me/628123266006',
-		note: 'Message me on WhatsApp.',
 		copyable: true
 	},
 	{

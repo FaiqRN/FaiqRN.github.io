@@ -186,7 +186,6 @@ var MENU_ITEMS = [
 		label: "CONTACT",
 		shortSummary: [
 			"Email: faiqramzynabighah3014@gmail.com",
-			"Phone: 0812-3266-006",
 			"GitHub: github.com/FaiqRN",
 			"LinkedIn: linkedin.com/in/faiqramzynabighah"
 		],
@@ -392,14 +391,6 @@ var CONTACT_ITEMS = [
 		value: "faiqramzynabighah3014@gmail.com",
 		href: "mailto:faiqramzynabighah3014@gmail.com",
 		note: "Reach out about information technology opportunities, collaborations, or freelance projects.",
-		copyable: true
-	},
-	{
-		id: "phone",
-		label: "Phone",
-		value: "0812-3266-006",
-		href: "https://wa.me/628123266006",
-		note: "Message me on WhatsApp.",
 		copyable: true
 	},
 	{
@@ -1124,6 +1115,9 @@ function _page($$renderer, $$props) {
 			appState.closePoster();
 			queueMicrotask(() => {});
 		}
+		$$renderer.push(`<main><h1 class="sr-only">Faiq Ramzy Nabighah - Full-Stack Developer Portfolio</h1> <p class="sr-only">Faiq Ramzy Nabighah is a full-stack developer from Malang, Indonesia, specializing in Laravel,
+		web application development, information systems, requirements analysis, database design,
+		testing, deployment, and implementation.</p></main> `);
 		Scene($$renderer, {});
 		$$renderer.push(`<!----> `);
 		if (appState.activeSection) {
