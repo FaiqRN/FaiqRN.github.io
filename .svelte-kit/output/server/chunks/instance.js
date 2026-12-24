@@ -25,7 +25,7 @@ var options = {
 	csrf_trusted_origins: [],
 	service_worker_options: void 0,
 	templates: {
-		app: ({ head, body, assets, nonce, env }) => "<!doctype html>\n<html lang=\"en\">\n	<head>\n		<meta charset=\"utf-8\" />\n		<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n		<title>Faiq Ramzy Nabighah | Full-Stack Developer Portfolio</title>\n		<meta\n			name=\"description\"\n			content=\"Portfolio of Faiq Ramzy Nabighah, a full-stack developer focused on Laravel, web applications, information systems, testing, and implementation.\"\n		/>\n		<meta name=\"author\" content=\"Faiq Ramzy Nabighah\" />\n		<meta name=\"robots\" content=\"index, follow\" />\n		<meta name=\"theme-color\" content=\"#1f2937\" />\n		<link rel=\"canonical\" href=\"https://faiqrn.github.io/\" />\n\n		<meta property=\"og:type\" content=\"website\" />\n		<meta property=\"og:locale\" content=\"en_US\" />\n		<meta property=\"og:site_name\" content=\"FaiqRN Portfolio\" />\n		<meta property=\"og:url\" content=\"https://faiqrn.github.io/\" />\n		<meta property=\"og:title\" content=\"Faiq Ramzy Nabighah | Full-Stack Developer Portfolio\" />\n		<meta\n			property=\"og:description\"\n			content=\"Full-stack developer portfolio featuring web applications, systems implementation, and professional experience.\"\n		/>\n		<meta property=\"og:image\" content=\"https://faiqrn.github.io/assets/Pp.webp\" />\n		<meta property=\"og:image:alt\" content=\"Portrait of Faiq Ramzy Nabighah\" />\n\n		<meta name=\"twitter:card\" content=\"summary_large_image\" />\n		<meta name=\"twitter:title\" content=\"Faiq Ramzy Nabighah | Full-Stack Developer Portfolio\" />\n		<meta\n			name=\"twitter:description\"\n			content=\"Full-stack developer portfolio featuring web applications, systems implementation, and professional experience.\"\n		/>\n		<meta name=\"twitter:image\" content=\"https://faiqrn.github.io/assets/Pp.webp\" />\n\n		<script type=\"application/ld+json\">\n			{\n				\"@context\": \"https://schema.org\",\n				\"@type\": \"Person\",\n				\"name\": \"Faiq Ramzy Nabighah\",\n				\"url\": \"https://faiqrn.github.io/\",\n				\"image\": \"https://faiqrn.github.io/assets/Pp.webp\",\n				\"jobTitle\": \"Full-Stack Developer\",\n				\"description\": \"Full-stack developer focused on Laravel, web applications, information systems, testing, and implementation.\",\n				\"address\": {\n					\"@type\": \"PostalAddress\",\n					\"addressLocality\": \"Malang\",\n					\"addressRegion\": \"East Java\",\n					\"addressCountry\": \"ID\"\n				},\n				\"sameAs\": [\n					\"https://github.com/FaiqRN\",\n					\"https://linkedin.com/in/faiqramzynabighah\"\n				]\n			}\n		<\/script>\n		" + head + "\n	</head>\n	<body data-sveltekit-preload-data=\"hover\">\n		<div style=\"display: contents\">" + body + "</div>\n	</body>\n</html>\n",
+		app: ({ head, body, assets, nonce, env }) => "<!doctype html>\n<html lang=\"en\">\n	<head>\n		<meta charset=\"utf-8\" />\n		<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n		<title>Faiq Ramzy Nabighah | Full-Stack Developer Portfolio</title>\n		<meta\n			name=\"description\"\n			content=\"Portfolio of Faiq Ramzy Nabighah, a full-stack developer focused on Laravel, web applications, information systems, testing, and implementation.\"\n		/>\n		<meta name=\"author\" content=\"Faiq Ramzy Nabighah\" />\n		<meta name=\"robots\" content=\"index, follow\" />\n		<meta name=\"theme-color\" content=\"#1f2937\" />\n		<link rel=\"canonical\" href=\"https://faiqrn.github.io/\" />\n		<link rel=\"icon\" href=\"/icon.ico\" sizes=\"any\" />\n\n		<meta property=\"og:type\" content=\"website\" />\n		<meta property=\"og:locale\" content=\"en_US\" />\n		<meta property=\"og:site_name\" content=\"FaiqRN Portfolio\" />\n		<meta property=\"og:url\" content=\"https://faiqrn.github.io/\" />\n		<meta property=\"og:title\" content=\"Faiq Ramzy Nabighah | Full-Stack Developer Portfolio\" />\n		<meta\n			property=\"og:description\"\n			content=\"Full-stack developer portfolio featuring web applications, systems implementation, and professional experience.\"\n		/>\n		<meta property=\"og:image\" content=\"https://faiqrn.github.io/assets/Pp.webp\" />\n		<meta property=\"og:image:alt\" content=\"Portrait of Faiq Ramzy Nabighah\" />\n\n		<meta name=\"twitter:card\" content=\"summary_large_image\" />\n		<meta name=\"twitter:title\" content=\"Faiq Ramzy Nabighah | Full-Stack Developer Portfolio\" />\n		<meta\n			name=\"twitter:description\"\n			content=\"Full-stack developer portfolio featuring web applications, systems implementation, and professional experience.\"\n		/>\n		<meta name=\"twitter:image\" content=\"https://faiqrn.github.io/assets/Pp.webp\" />\n\n		<script type=\"application/ld+json\">\n			{\n				\"@context\": \"https://schema.org\",\n				\"@type\": \"Person\",\n				\"name\": \"Faiq Ramzy Nabighah\",\n				\"url\": \"https://faiqrn.github.io/\",\n				\"image\": \"https://faiqrn.github.io/assets/Pp.webp\",\n				\"jobTitle\": \"Full-Stack Developer\",\n				\"description\": \"Full-stack developer focused on Laravel, web applications, information systems, testing, and implementation.\",\n				\"address\": {\n					\"@type\": \"PostalAddress\",\n					\"addressLocality\": \"Malang\",\n					\"addressRegion\": \"East Java\",\n					\"addressCountry\": \"ID\"\n				},\n				\"sameAs\": [\n					\"https://github.com/FaiqRN\",\n					\"https://linkedin.com/in/faiqramzynabighah\"\n				]\n			}\n		<\/script>\n		" + head + "\n	</head>\n	<body data-sveltekit-preload-data=\"hover\">\n		<div style=\"display: contents\">" + body + "</div>\n	</body>\n</html>\n",
 		error: error_template_default
 	}
 };
@@ -261,7 +261,7 @@ function server_data_serializer(event, state) {
 	let promise_id = 1;
 	let max_nodes = -1;
 	const iterator = create_async_iterator();
-	const global = "__sveltekit_t6r1na";
+	const global = "__sveltekit_nneuhc";
 	/** @type {(js: JavaScriptTag, id: number) => any} */
 	const defer = is_devalue_5 ? (_, id) => `${global}.defer(${id})` : (js, id) => js`globalThis[${global}].defer(${id})`;
 	/** @param {number} index */
@@ -1556,7 +1556,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			"crossorigin"
 		]);
 	}
-	const global = "__sveltekit_t6r1na";
+	const global = "__sveltekit_nneuhc";
 	const { data, chunks } = data_serializer.get_data(csp);
 	if (page_config.ssr && page_config.csr) body += `\n\t\t\t${fetched.map((item) => serialize_data(item, resolve_opts.filterSerializedResponseHeaders, is_prerendering(state))).join("\n			")}`;
 	if (page_config.csr && client) {
@@ -1580,7 +1580,7 @@ async function render_response({ branch, fetched, page_config, status, error = n
 			}
 		}
 		const blocks = [];
-		const properties = [`base: ${base_expression}`, `version: ${s("1798075070562")}`];
+		const properties = [`base: ${base_expression}`, `version: ${s("1798075443276")}`];
 		if (assets) properties.push(`assets: ${s(assets)}`);
 		if (client.uses_env_dynamic_public) properties.push(`env: ${load_env_eagerly ? "null" : devalue.uneval(rendered_env)}`);
 		if (chunks) {

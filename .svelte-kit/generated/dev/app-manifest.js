@@ -55,6 +55,7 @@ export const assets = [
 	{"path":"assets/screenshots_project/zafasys/9.webp"},
 	{"path":"CV_Faiq Ramzy Nabighah (English).pdf"},
 	{"path":"CV_Faiq Ramzy Nabighah (Indonesia).pdf"},
+	{"path":"icon.ico"},
 	{"path":"robots.txt"},
 	{"path":"sitemap.xml"}
 ];
