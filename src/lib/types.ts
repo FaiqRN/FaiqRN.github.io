@@ -2,6 +2,8 @@ export type SectionId = 'projects' | 'experience' | 'certifications' | 'contact'
 
 export type PosterModalId = 'about' | 'cv';
 
+export type Language = 'en' | 'id';
+
 export type TunnelPhase = 'OPEN' | 'ENTERING' | 'TUNNEL' | 'EXITING';
 
 export interface MenuItem {

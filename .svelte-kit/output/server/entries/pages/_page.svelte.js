@@ -437,28 +437,6 @@ var ABOUT_POSTER = {
 		}
 	]
 };
-var CV_POSTER = {
-	title: "Curriculum Vitae",
-	kicker: "Summary Sheet",
-	updated: "Updated 2026",
-	filename: "CV_Faiq Ramzy Nabighah (Indonesia).pdf",
-	pdfUrl: "CV_Faiq Ramzy Nabighah (Indonesia).pdf",
-	summary: "A graduate of a D-IV program in Business Information Systems with experience in requirements analysis and ERD design through to the implementation, testing, and deployment of information systems, particularly applications based on well-structured data.",
-	sections: [
-		{
-			heading: "Core Stack",
-			lines: ["Laravel · Svelte · JavaScript · HTML/CSS · Node.js · PostgreSQL · MySQL", "Git · Nginx · Cloudflare · CI/CD · Katalon Studio · Ubuntu Server"]
-		},
-		{
-			heading: "Recent Experience",
-			lines: ["Web Developer (intern) — PT Multi Spunindo Jaya Tbk (Jul 2025 — Des 2025)", "Web Developer (Freelance) — MSMEs Zafa Kering Kentang  (Mei 2025 — Jun 2025)"]
-		},
-		{
-			heading: "Education",
-			lines: ["D-IV (Bachelor of Applied Science) in Business Information Systems  — Politeknik Negeri Malang (2022 — 2026)"]
-		}
-	]
-};
 // src/lib/tunnel.ts
 /**
 * Pure ~40-second physical cave cycle:
@@ -599,6 +577,7 @@ function getTunnelState(elapsedMs, reducedMotion = false) {
 }
 // src/lib/state.svelte.ts
 var AppState = class {
+	language = "en";
 	hoveredSection = null;
 	activeSection = null;
 	activeModal = null;
@@ -614,6 +593,11 @@ var AppState = class {
 	}
 	set isPaused($$value) {
 		return this.#isPaused($$value);
+	}
+	setLanguage(language) {
+		this.language = language;
+		if (typeof localStorage !== "undefined") localStorage.setItem("portfolio-language", language);
+		if (typeof document !== "undefined") document.documentElement.lang = language;
 	}
 	openSection(id) {
 		this.activeModal = null;
@@ -670,6 +654,288 @@ function PixelThumbnail($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div>`);
 	});
 }
+// src/lib/i18n.ts
+var UI = {
+	en: {
+		about: "ABOUT ME",
+		cv: "CV",
+		back: "BACK",
+		caseStudy: "Case study",
+		source: "Source",
+		open: "Open",
+		copy: "Copy",
+		copied: "Copied",
+		downloadCv: "Download CV",
+		comingSoon: "Coming Soon",
+		valid: "Valid",
+		overview: "Overview",
+		challenge: "Challenge",
+		approach: "Approach",
+		outcome: "Outcome",
+		viewSource: "View Source",
+		switchLanguage: "Switch language",
+		english: "English",
+		indonesian: "Indonesia",
+		sections: "Portfolio sections",
+		contentTabs: "Content tabs"
+	},
+	id: {
+		about: "TENTANG SAYA",
+		cv: "CV",
+		back: "KEMBALI",
+		caseStudy: "Studi kasus",
+		source: "Kode sumber",
+		open: "Buka",
+		copy: "Salin",
+		copied: "Tersalin",
+		downloadCv: "Unduh CV",
+		comingSoon: "Segera Hadir",
+		valid: "Berlaku",
+		overview: "Ringkasan",
+		challenge: "Tantangan",
+		approach: "Pendekatan",
+		outcome: "Hasil",
+		viewSource: "Lihat Kode",
+		switchLanguage: "Pilih bahasa",
+		english: "English",
+		indonesian: "Indonesia",
+		sections: "Bagian portofolio",
+		contentTabs: "Tab konten"
+	}
+};
+var MENU_TRANSLATIONS = {
+	en: {
+		projects: {
+			label: "PROJECTS",
+			heading: "Selected Projects",
+			subheading: "A selection of web applications for cooperative operations, inventory optimization, lecturer workload management, and customer satisfaction surveys."
+		},
+		experience: {
+			label: "EXPERIENCE",
+			heading: "Experience",
+			subheading: "Information systems development, freelance work, and data entry experience."
+		},
+		certifications: {
+			label: "CERTIFICATIONS",
+			heading: "Certifications",
+			subheading: "Professional certification, English proficiency, and full-stack training."
+		},
+		contact: {
+			label: "CONTACT",
+			heading: "Contact",
+			subheading: "Based in Malang, East Java, Indonesia. Open to opportunities in information technology, especially system development, testing, and implementation."
+		}
+	},
+	id: {
+		projects: {
+			label: "PROYEK",
+			heading: "Proyek Pilihan",
+			subheading: "Kumpulan aplikasi web untuk operasional koperasi, optimasi persediaan, pengelolaan beban kerja dosen, dan survei kepuasan pelanggan."
+		},
+		experience: {
+			label: "PENGALAMAN",
+			heading: "Pengalaman",
+			subheading: "Pengembangan sistem informasi, pekerjaan lepas, dan pengalaman entri data."
+		},
+		certifications: {
+			label: "SERTIFIKASI",
+			heading: "Sertifikasi",
+			subheading: "Sertifikasi profesional, kemampuan bahasa Inggris, dan pelatihan full-stack."
+		},
+		contact: {
+			label: "KONTAK",
+			heading: "Kontak",
+			subheading: "Berada di Malang, Jawa Timur, Indonesia. Terbuka untuk peluang di bidang teknologi informasi, terutama pengembangan, pengujian, dan implementasi sistem."
+		}
+	}
+};
+var POSTER_TRANSLATIONS = {
+	en: {
+		aboutTitle: "Faiq Ramzy Nabighah",
+		aboutKicker: "Passenger Profile",
+		cvTitle: "Curriculum Vitae",
+		cvKicker: "Summary Sheet",
+		cvUpdated: "Updated 2026"
+	},
+	id: {
+		aboutTitle: "Faiq Ramzy Nabighah",
+		aboutKicker: "Profil Penumpang",
+		cvTitle: "Daftar Riwayat Hidup",
+		cvKicker: "Ringkasan",
+		cvUpdated: "Diperbarui 2026"
+	}
+};
+var ABOUT_TRANSLATIONS = {
+	en: {
+		photoAlt: "Profile photo of FaiqRN",
+		paragraphs: [
+			"Hello!! My name is Faiq. I graduated from the Malang State Polytechnic in 2026 with a GPA of 3.36. My focus is on requirements analysis and ERD design through to the implementation, testing, and deployment of information systems, particularly applications based on well-structured data.",
+			"Two systems I developed are already in active use. At PT Multi Spunindo Jaya Tbk, I developed an employee cooperative system with multi-level approval and a five-role RBAC structure. For UMKM Zafa Kering Kentang, I built ZafaSys, a distribution system for 24 partner stores with inventory optimization and data-driven performance evaluation.",
+			"I am currently looking for full-time work or freelance projects and am open to roles as a web developer, mobile developer, backend developer, and full-stack developer."
+		],
+		facts: [
+			["Status", "Open to Work"],
+			["Role", "Full-Stack Developer"],
+			["Focus", "Web Apps · Mobile Apps · Systems · Tooling"],
+			["Base", "Malang, East Java, Indonesia"]
+		]
+	},
+	id: {
+		photoAlt: "Foto profil FaiqRN",
+		paragraphs: [
+			"Halo!! Nama saya Faiq. Saya lulus dari Politeknik Negeri Malang pada tahun 2026 dengan IPK 3,36. Fokus saya adalah analisis kebutuhan dan perancangan ERD hingga implementasi, pengujian, serta deployment sistem informasi, khususnya aplikasi berbasis data terstruktur.",
+			"Dua sistem yang saya kembangkan telah digunakan secara aktif. Di PT Multi Spunindo Jaya Tbk, saya mengembangkan sistem koperasi karyawan dengan persetujuan bertingkat dan lima peran RBAC. Untuk UMKM Zafa Kering Kentang, saya membangun ZafaSys, sistem distribusi untuk 24 toko mitra dengan optimasi persediaan dan evaluasi kinerja berbasis data.",
+			"Saat ini saya mencari pekerjaan penuh waktu atau proyek freelance dan terbuka untuk peran web developer, mobile developer, backend developer, serta full-stack developer."
+		],
+		facts: [
+			["Status", "Terbuka untuk Peluang Kerja"],
+			["Peran", "Pengembang Full-Stack"],
+			["Fokus", "Aplikasi Web · Aplikasi Mobile · Sistem · Perangkat"],
+			["Domisili", "Malang, Jawa Timur, Indonesia"]
+		]
+	}
+};
+var CV_TRANSLATIONS = {
+	en: {
+		summary: "A graduate of a D-IV program in Business Information Systems with experience in requirements analysis and ERD design through to the implementation, testing, and deployment of information systems.",
+		sections: [
+			[
+				"Core Stack",
+				"Laravel · Svelte · JavaScript · HTML/CSS · Node.js · PostgreSQL · MySQL",
+				"Git · Nginx · Cloudflare · CI/CD · Katalon Studio · Ubuntu Server"
+			],
+			[
+				"Recent Experience",
+				"Web Developer (Intern) — PT Multi Spunindo Jaya Tbk (Jul 2025 — Dec 2025)",
+				"Web Developer (Freelance) — UMKM Zafa Kering Kentang (May 2025 — Jun 2025)"
+			],
+			["Education", "D-IV (Bachelor of Applied Science) in Business Information Systems — Politeknik Negeri Malang (2022 — 2026)"]
+		]
+	},
+	id: {
+		summary: "Lulusan D-IV Sistem Informasi Bisnis dengan pengalaman analisis kebutuhan dan perancangan ERD hingga implementasi, pengujian, dan deployment sistem informasi.",
+		sections: [
+			[
+				"Keahlian Utama",
+				"Laravel · Svelte · JavaScript · HTML/CSS · Node.js · PostgreSQL · MySQL",
+				"Git · Nginx · Cloudflare · CI/CD · Katalon Studio · Ubuntu Server"
+			],
+			[
+				"Pengalaman Terbaru",
+				"Pengembang Web (Magang) — PT Multi Spunindo Jaya Tbk (Jul 2025 — Des 2025)",
+				"Pengembang Web (Freelance) — UMKM Zafa Kering Kentang (Mei 2025 — Jun 2025)"
+			],
+			["Pendidikan", "D-IV Sistem Informasi Bisnis — Politeknik Negeri Malang (2022 — 2026)"]
+		]
+	}
+};
+var INDONESIAN_CARD_TRANSLATIONS = {
+	projects: {
+		"project-4": {
+			role: "Pengembang Full-Stack",
+			context: "Magang",
+			description: "Merancang dan mengembangkan sistem informasi koperasi karyawan berbasis Laravel untuk mendigitalisasi pengajuan pinjaman dengan proses otorisasi tiga tahap.",
+			caseStudy: {
+				overview: "Dikembangkan selama magang di PT Multi Spunindo Jaya Tbk bersama seorang rekan untuk mendigitalisasi pengelolaan koperasi karyawan yang sebelumnya mengandalkan Excel dan dokumen fisik.",
+				challenge: "Proses pengajuan memerlukan persetujuan bertingkat yang konsisten. Perhitungan cicilan, bunga, sisa hasil usaha, dan potongan gaji harus akurat, terdokumentasi, serta mudah diaudit oleh pengurus koperasi.",
+				approach: "Mengembangkan aplikasi dengan arsitektur MVC Laravel dan merancang ERD untuk modul pinjaman, anggota, persetujuan, pembayaran, dan SHU. Menerapkan RBAC dengan lima peran, menu dinamis, serta validasi perhitungan melalui pengujian manual dan demo kepada pengguna.",
+				outcome: "Sistem mulai digunakan dalam produksi pada akhir masa magang. Proses utama bagi lima pengurus koperasi dan para anggota telah terdigitalisasi sehingga rekap data dan audit menjadi lebih cepat dan terstruktur."
+			}
+		},
+		"project-3": {
+			role: "Pengembang Full-Stack",
+			context: "Proyek Lepas",
+			description: "Sistem informasi distribusi UMKM untuk mengelola penjualan, persediaan, toko mitra, rekomendasi pengiriman, dan evaluasi kinerja berbasis data.",
+			caseStudy: {
+				overview: "Dikembangkan sebagai proyek lepas bersama seorang rekan untuk mendigitalisasi distribusi produk UMKM Zafa Kering Kentang ke 24 toko mitra di Kota dan Kabupaten Malang.",
+				challenge: "Seluruh pencatatan sebelumnya dilakukan secara manual menggunakan dokumen kertas, sehingga data perlu dimasukkan kembali ke sistem digital agar dapat diolah.",
+				approach: "Mengembangkan aplikasi Laravel dengan MySQL dan Redis untuk sistem kasir (POS), distribusi, dan pengelolaan persediaan. Menerapkan EOQ, stok pengaman, dan titik pemesanan ulang untuk rekomendasi pembelian, serta metode penyaringan berbasis konten dan kolaboratif berbasis item untuk penilaian toko.",
+				outcome: "Aplikasi telah digunakan oleh lima pengguna sejak Juni 2025. Sistem menyediakan rekomendasi persediaan berbasis data, mengurangi kebutuhan perkiraan manual, serta mengintegrasikan WhatsApp API untuk tindak lanjut dan promosi."
+			}
+		},
+		"project-2": {
+			role: "Pengembang Full-Stack",
+			context: "Akademik",
+			description: "Sistem berbasis web untuk melacak kegiatan dosen, membantu pemerataan beban kerja, dan mendukung evaluasi kinerja menggunakan metode Simple Additive Weighting (SAW).",
+			caseStudy: {
+				overview: "Proyek akademik semester lima di Jurusan Teknologi Informasi, Politeknik Negeri Malang, untuk melacak dan melaporkan kegiatan dosen pada empat bidang institusi.",
+				challenge: "Pemerataan beban kerja perlu didukung data yang terstruktur dan perbandingan kinerja yang konsisten dalam periode tertentu.",
+				approach: "Mengembangkan aplikasi Laravel, JavaScript, MySQL, dan Blade untuk melacak kegiatan dosen. Menerapkan metode Simple Additive Weighting untuk menghasilkan peringkat kinerja selama periode enam bulan.",
+				outcome: "Sistem menyediakan pencatatan kegiatan, laporan beban kerja, dan peringkat kinerja dosen agar proses evaluasi menjadi lebih terukur."
+			}
+		},
+		"project-1": {
+			role: "Desainer UI/UX & Administrator Basis Data",
+			context: "Akademik",
+			description: "Sistem survei kepuasan pelanggan yang mencakup desain UI/UX, autentikasi, pengelolaan survei, basis data, dan analisis hasil.",
+			caseStudy: {
+				overview: "Proyek akademik semester empat di Jurusan Teknologi Informasi, Politeknik Negeri Malang, untuk merancang dan membangun alur survei kepuasan pelanggan.",
+				challenge: "Sistem memerlukan antarmuka survei yang mudah digunakan serta struktur basis data yang mendukung autentikasi, pengelolaan pertanyaan, dan analisis jawaban.",
+				approach: "Merancang antarmuka dan alur pengguna di Figma, mengelola basis data MySQL, serta membangun fitur autentikasi dan pengelolaan survei menggunakan PHP native.",
+				outcome: "Menghasilkan prototipe dan platform survei terstruktur yang memudahkan pengelolaan pertanyaan serta pengumpulan dan analisis hasil kepuasan pelanggan."
+			}
+		}
+	},
+	experience: {
+		"exp-msj": {
+			period: "Jul 2025 – Des 2025",
+			location: "Sidoarjo, Jawa Timur",
+			role: "Pengembang Web (Magang)",
+			summary: "Bersama seorang rekan mengembangkan MSJ Kopkar, sistem informasi koperasi karyawan berbasis Laravel 12 dan MSJ Framework. Sistem mulai digunakan dalam produksi pada akhir masa magang enam bulan.",
+			highlights: [
+				"Berkontribusi dalam analisis kebutuhan, perancangan ERD, dokumentasi, implementasi, dan pengujian sebagai bagian dari tim beranggotakan dua orang.",
+				"Membangun persetujuan pinjaman bertingkat, perhitungan cicilan dan bunga otomatis, potongan gaji, pelunasan pinjaman manual, serta laporan SHU.",
+				"Menerapkan kontrol akses berbasis peran untuk lima peran dengan menu dinamis sesuai fitur.",
+				"Mendigitalisasi proses yang sebelumnya dikelola menggunakan Excel dan dokumen fisik bagi lima pengurus inti koperasi dan para anggotanya.",
+				"Menulis pengujian unit dan fungsional Laravel serta pengujian otomatis Web dan API dengan Katalon Studio; berkolaborasi menggunakan Git dan GitLab."
+			]
+		},
+		"exp-zafa": {
+			period: "Mei 2025 – Jun 2025 · Mar 2026 – Jun 2026",
+			location: "Malang, Jawa Timur",
+			role: "Pengembang Web Lepas",
+			summary: "Bersama seorang rekan mengembangkan ZafaSys, sistem informasi web untuk distribusi produk ke 24 toko mitra. Sistem telah digunakan sejak Juli 2025 oleh lima pengguna: pemilik, admin, dan tiga karyawan.",
+			highlights: [
+				"Membangun fitur kasir (POS) dan distribusi ke toko mitra sebagai bagian dari tim beranggotakan dua orang.",
+				"Menerapkan optimasi persediaan menggunakan EOQ, stok pengaman, dan rekomendasi titik pemesanan ulang.",
+				"Membangun rekomendasi kinerja toko mitra menggunakan penyaringan berbasis konten, penyaringan kolaboratif berbasis item, dan sistem rekomendasi hibrida.",
+				"Mengintegrasikan WhatsApp API Wablas untuk tindak lanjut pelanggan dan promosi.",
+				"Mendeploy dan mengonfigurasi aplikasi di VPS Ubuntu dengan Nginx dan Cloudflare."
+			]
+		},
+		"exp-pos": {
+			location: "Malang, Jawa Timur",
+			role: "Entri Data (Tenaga Kerja Non-kontrak)",
+			summary: "Memasukkan data dari situs web Pos Indonesia ke dalam Excel.",
+			highlights: ["Memindahkan data dari situs web ke berkas Excel yang terstruktur."]
+		}
+	},
+	certifications: {
+		"cert-bnsp": {
+			issuer: "Badan Nasional Sertifikasi Profesi (BNSP) · LSP Politeknik Negeri Malang",
+			title: "Pengembangan Aplikasi Seluler Berbasis Basis Data",
+			validity: "Nov 2026 – Nov 2029",
+			summary: "Sertifikat Kompetensi.",
+			skills: ["Aplikasi basis data", "Pengembangan aplikasi seluler"]
+		},
+		"cert-toeic": {
+			title: "TOEIC (Mendengarkan & Membaca)",
+			validity: "Jun 2026 – Jun 2028",
+			summary: "Skor: 515/990 (Mendengarkan 310, Membaca 205).",
+			skills: ["Mendengarkan: 310", "Membaca: 205"]
+		},
+		"cert-fullstack": {
+			title: "Pelatihan Pengembang Full-Stack",
+			summary: "Program pelatihan pengembangan full-stack.",
+			skills: ["Pengembangan full-stack"]
+		}
+	},
+	contacts: {
+		email: { note: "Hubungi saya untuk peluang di bidang teknologi informasi, kolaborasi, atau proyek lepas." },
+		github: { note: "Lihat repositori sumber dan proyek pengembangan saya." },
+		linkedin: { note: "Terhubung dengan saya untuk membahas peluang profesional." }
+	}
+};
 // src/lib/components/ContentPage.svelte
 function ContentPage($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
@@ -682,10 +948,33 @@ function ContentPage($$renderer, $$props) {
 				[projectId]: nextIndex
 			};
 		}
-		let currentMeta = derived(() => MENU_ITEMS.find((m) => m.id === section) ?? MENU_ITEMS[0]);
-		let selectedProject = derived(() => appState.selectedProjectId ? PROJECTS.find((p) => p.id === appState.selectedProjectId) ?? null : null);
-		$$renderer.push(`<div class="fixed inset-0 z-30 flex flex-col overflow-hidden" style="background:rgba(36, 39, 43, 0.88);" data-testid="content-page"${attr("data-section", section)}><header class="shrink-0 border-b-4 px-3 py-3 sm:px-6"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3"><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3 py-1.5 text-sm font-bold tracking-[0.06em] transition-colors duration-100 sm:text-base"${attr_style(`background:${PALETTE.mid};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>BACK [ESC]</button> <nav aria-label="Content tabs" class="flex flex-wrap items-center gap-1.5 sm:gap-2"><!--[-->`);
-		const each_array = ensure_array_like(MENU_ITEMS);
+		let ui = derived(() => UI[appState.language]);
+		let menuItems = derived(() => MENU_ITEMS.map((item) => ({
+			...item,
+			label: MENU_TRANSLATIONS[appState.language][item.id].label,
+			heading: MENU_TRANSLATIONS[appState.language][item.id].heading,
+			subheading: MENU_TRANSLATIONS[appState.language][item.id].subheading
+		})));
+		let currentMeta = derived(() => menuItems().find((m) => m.id === section) ?? menuItems()[0]);
+		let localizedProjects = derived(() => PROJECTS.map((project) => appState.language === "id" ? {
+			...project,
+			...INDONESIAN_CARD_TRANSLATIONS.projects[project.id]
+		} : project));
+		let localizedExperience = derived(() => EXPERIENCE.map((item) => appState.language === "id" ? {
+			...item,
+			...INDONESIAN_CARD_TRANSLATIONS.experience[item.id]
+		} : item));
+		let localizedCertifications = derived(() => CERTIFICATIONS.map((item) => appState.language === "id" ? {
+			...item,
+			...INDONESIAN_CARD_TRANSLATIONS.certifications[item.id]
+		} : item));
+		let localizedContacts = derived(() => CONTACT_ITEMS.map((item) => appState.language === "id" ? {
+			...item,
+			...INDONESIAN_CARD_TRANSLATIONS.contacts[item.id]
+		} : item));
+		let selectedProject = derived(() => appState.selectedProjectId ? localizedProjects().find((p) => p.id === appState.selectedProjectId) ?? null : null);
+		$$renderer.push(`<div class="fixed inset-0 z-30 flex flex-col overflow-hidden" style="background:rgba(36, 39, 43, 0.88);" data-testid="content-page"${attr("data-section", section)}><header class="shrink-0 border-b-4 px-3 py-3 sm:px-6"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3"><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3 py-1.5 text-sm font-bold tracking-[0.06em] transition-colors duration-100 sm:text-base"${attr_style(`background:${PALETTE.mid};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>${escape_html(ui().back)} [ESC]</button> <nav${attr("aria-label", ui().contentTabs)} class="flex flex-wrap items-center gap-1.5 sm:gap-2"><!--[-->`);
+		const each_array = ensure_array_like(menuItems());
 		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
 			let tab = each_array[$$index];
 			$$renderer.push(`<button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-2.5 py-1.5 text-xs font-bold tracking-[0.04em] transition-colors duration-100 sm:px-3.5 sm:text-sm"${attr_style(`background:${tab.id === section ? PALETTE.bright : PALETTE.dark};color:${tab.id === section ? PALETTE.dark : PALETTE.bright};border-color:${tab.id === section ? PALETTE.bright : PALETTE.mid};`)}${attr("aria-current", tab.id === section ? "page" : void 0)}>${escape_html(tab.label)}</button>`);
@@ -693,7 +982,7 @@ function ContentPage($$renderer, $$props) {
 		$$renderer.push(`<!--]--></nav></div></header> <main class="pixel-scroll flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8"><div class="mx-auto w-full max-w-6xl"><div class="mb-6 border-b-2 pb-4"${attr_style(`border-color:${PALETTE.mid};`)}><h1 class="m-0 text-3xl font-bold tracking-[0.03em] sm:text-4xl"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(currentMeta().heading)}</h1> <p class="mt-1 mb-0 max-w-2xl text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(currentMeta().subheading)}</p></div> `);
 		if (section === "projects") {
 			$$renderer.push(`<!--[0--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
-			const each_array_1 = ensure_array_like(PROJECTS);
+			const each_array_1 = ensure_array_like(localizedProjects());
 			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
 				let project = each_array_1[$$index_1];
 				$$renderer.push(`<article class="project-card flex flex-col border-4 p-4 svelte-1nodsya"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}>`);
@@ -703,12 +992,12 @@ function ContentPage($$renderer, $$props) {
 					labelPrefix: project.title,
 					onIndexChange: (next) => setProjectSlide(project.id, next)
 				});
-				$$renderer.push(`<!----> <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(project.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.category)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.context)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.role)}</span></div> <h2 class="mt-1.5 mb-2 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(project.title)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(project.description)}</p> <p class="mt-3 mb-4 text-sm tracking-[0.02em]"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(project.stack.join(" · "))}</p> <div class="mt-auto flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><button type="button" class="project-action-primary min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] transition-colors duration-100 svelte-1nodsya"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>Case study</button> <a${attr("href", project.sourceUrl)} target="_blank" rel="noreferrer" class="project-action-secondary inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100 svelte-1nodsya"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>Source</a></div></article>`);
+				$$renderer.push(`<!----> <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(project.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.category)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.context)}</span> <span aria-hidden="true">·</span> <span>${escape_html(project.role)}</span></div> <h2 class="mt-1.5 mb-2 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(project.title)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(project.description)}</p> <p class="mt-3 mb-4 text-sm tracking-[0.02em]"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(project.stack.join(" · "))}</p> <div class="mt-auto flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><button type="button" class="project-action-primary min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] transition-colors duration-100 svelte-1nodsya"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>${escape_html(ui().caseStudy)}</button> <a${attr("href", project.sourceUrl)} target="_blank" rel="noreferrer" class="project-action-secondary inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100 svelte-1nodsya"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>${escape_html(ui().source)}</a></div></article>`);
 			}
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "experience") {
-			$$renderer.push(`<!--[1--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><article class="flex min-h-64 items-center justify-center border-4 border-dashed p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><h2 class="m-0 text-2xl font-bold"${attr_style(`color:${PALETTE.mid};`)}>Coming Soon</h2></article> <!--[-->`);
-			const each_array_2 = ensure_array_like(EXPERIENCE);
+			$$renderer.push(`<!--[1--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><article class="flex min-h-64 items-center justify-center border-4 border-dashed p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><h2 class="m-0 text-2xl font-bold"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(ui().comingSoon)}</h2></article> <!--[-->`);
+			const each_array_2 = ensure_array_like(localizedExperience());
 			for (let $$index_3 = 0, $$length = each_array_2.length; $$index_3 < $$length; $$index_3++) {
 				let exp = each_array_2[$$index_3];
 				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="flex flex-wrap items-center gap-x-2 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(exp.period)}</span> <span aria-hidden="true">·</span> <span>${escape_html(exp.location)}</span></div> <h2 class="mt-1.5 mb-0.5 text-2xl font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(exp.role)}</h2> <p class="m-0 text-base font-semibold"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(exp.company)}</p> <p class="mt-3 mb-3 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(exp.summary)}</p> <ul class="m-0 flex-1 list-square space-y-1.5 pl-5 text-sm leading-relaxed svelte-1nodsya"${attr_style(`color:${PALETTE.light};`)}><!--[-->`);
@@ -722,22 +1011,22 @@ function ContentPage($$renderer, $$props) {
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "certifications") {
 			$$renderer.push(`<!--[2--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
-			const each_array_4 = ensure_array_like(CERTIFICATIONS);
+			const each_array_4 = ensure_array_like(localizedCertifications());
 			for (let $$index_4 = 0, $$length = each_array_4.length; $$index_4 < $$length; $$index_4++) {
 				let cert = each_array_4[$$index_4];
 				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><div class="flex flex-wrap items-center gap-x-2 text-sm"${attr_style(`color:${PALETTE.light};`)}><span>${escape_html(cert.year)}</span> <span aria-hidden="true">·</span> <span>${escape_html(cert.issuer)}</span></div> <h2 class="mt-1.5 mb-1 text-2xl font-bold leading-snug"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(cert.title)}</h2> `);
-				if (cert.validity) $$renderer.push(`<!--[0--><p class="m-0 text-sm"${attr_style(`color:${PALETTE.mid};`)}>Valid: ${escape_html(cert.validity)}</p>`);
+				if (cert.validity) $$renderer.push(`<!--[0--><p class="m-0 text-sm"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(ui().valid)}: ${escape_html(cert.validity)}</p>`);
 				else $$renderer.push("<!--[-1-->");
 				$$renderer.push(`<!--]--> <p class="mt-3 mb-4 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(cert.summary)}</p> <p class="m-0 border-t-2 pt-3 text-sm"${attr_style(`border-color:${PALETTE.mid};color:${PALETTE.mid};`)}>${escape_html(cert.skills.join(" · "))}</p></article>`);
 			}
 			$$renderer.push(`<!--]--></div>`);
 		} else if (section === "contact") {
 			$$renderer.push(`<!--[3--><div class="grid grid-cols-1 gap-5 md:grid-cols-2"><!--[-->`);
-			const each_array_5 = ensure_array_like(CONTACT_ITEMS);
+			const each_array_5 = ensure_array_like(localizedContacts());
 			for (let $$index_5 = 0, $$length = each_array_5.length; $$index_5 < $$length; $$index_5++) {
 				let contact = each_array_5[$$index_5];
-				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><p class="m-0 text-sm font-bold tracking-[0.06em] uppercase"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(contact.label)}</p> <h2 class="mt-1 mb-2 break-all text-2xl font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(contact.value)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(contact.note)}</p> <div class="mt-4 flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><a${attr("href", contact.href)}${attr("target", contact.href.startsWith("http") ? "_blank" : void 0)}${attr("rel", contact.href.startsWith("http") ? "noreferrer" : void 0)} class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>Open</a> `);
-				if (contact.copyable) $$renderer.push(`<!--[0--><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em]"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>${escape_html(copiedId === contact.id ? "Copied" : "Copy")}</button>`);
+				$$renderer.push(`<article class="flex flex-col border-4 p-5"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)}><p class="m-0 text-sm font-bold tracking-[0.06em] uppercase"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(contact.label)}</p> <h2 class="mt-1 mb-2 break-all text-2xl font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(contact.value)}</h2> <p class="m-0 flex-1 text-base leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(contact.note)}</p> <div class="mt-4 flex flex-wrap items-center gap-3 border-t-2 pt-3"${attr_style(`border-color:${PALETTE.mid};`)}><a${attr("href", contact.href)}${attr("target", contact.href.startsWith("http") ? "_blank" : void 0)}${attr("rel", contact.href.startsWith("http") ? "noreferrer" : void 0)} class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>${escape_html(ui().open)}</a> `);
+				if (contact.copyable) $$renderer.push(`<!--[0--><button type="button" class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em]"${attr_style(`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`)}>${escape_html(copiedId === contact.id ? ui().copied : ui().copy)}</button>`);
 				else $$renderer.push("<!--[-1-->");
 				$$renderer.push(`<!--]--></div></article>`);
 			}
@@ -759,7 +1048,7 @@ function ContentPage($$renderer, $$props) {
 						labelPrefix: selectedProject().title,
 						onIndexChange: (next) => setProjectSlide(selectedProject().id, next)
 					});
-					$$renderer.push(`<!----> <div><h3 class="m-0 mb-1 text-lg font-bold"${attr_style(`color:${PALETTE.bright};`)}>Overview</h3> <p class="m-0"${attr_style(`color:${PALETTE.light};`)}>${escape_html(selectedProject().caseStudy.overview)}</p></div> <div><h3 class="m-0 mb-1 text-lg font-bold"${attr_style(`color:${PALETTE.bright};`)}>Challenge</h3> <p class="m-0"${attr_style(`color:${PALETTE.light};`)}>${escape_html(selectedProject().caseStudy.challenge)}</p></div> <div><h3 class="m-0 mb-1 text-lg font-bold"${attr_style(`color:${PALETTE.bright};`)}>Approach</h3> <p class="m-0"${attr_style(`color:${PALETTE.light};`)}>${escape_html(selectedProject().caseStudy.approach)}</p></div> <div><h3 class="m-0 mb-1 text-lg font-bold"${attr_style(`color:${PALETTE.bright};`)}>Outcome</h3> <p class="m-0"${attr_style(`color:${PALETTE.light};`)}>${escape_html(selectedProject().caseStudy.outcome)}</p></div> <div class="flex flex-wrap items-center justify-between gap-3 border-t-2 pt-4"${attr_style(`border-color:${PALETTE.mid};`)}><span class="text-sm"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(selectedProject().stack.join(" · "))}</span> <a${attr("href", selectedProject().sourceUrl)} target="_blank" rel="noreferrer" class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-4 py-1.5 text-sm font-bold no-underline"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>View Source</a></div></div>`);
+					$$renderer.push(`<!----> <div><h3 class="m-0 mb-1 text-lg font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(ui().overview)}</h3> <p class="m-0"${attr_style(`color:${PALETTE.light};`)}>${escape_html(selectedProject().caseStudy.overview)}</p></div> <div><h3 class="m-0 mb-1 text-lg font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(ui().challenge)}</h3> <p class="m-0"${attr_style(`color:${PALETTE.light};`)}>${escape_html(selectedProject().caseStudy.challenge)}</p></div> <div><h3 class="m-0 mb-1 text-lg font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(ui().approach)}</h3> <p class="m-0"${attr_style(`color:${PALETTE.light};`)}>${escape_html(selectedProject().caseStudy.approach)}</p></div> <div><h3 class="m-0 mb-1 text-lg font-bold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(ui().outcome)}</h3> <p class="m-0"${attr_style(`color:${PALETTE.light};`)}>${escape_html(selectedProject().caseStudy.outcome)}</p></div> <div class="flex flex-wrap items-center justify-between gap-3 border-t-2 pt-4"${attr_style(`border-color:${PALETTE.mid};`)}><span class="text-sm"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(selectedProject().stack.join(" · "))}</span> <a${attr("href", selectedProject().sourceUrl)} target="_blank" rel="noreferrer" class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-4 py-1.5 text-sm font-bold no-underline"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>${escape_html(ui().viewSource)}</a></div></div>`);
 				} else $$renderer.push("<!--[-1-->");
 				$$renderer.push(`<!--]-->`);
 			},
@@ -936,8 +1225,9 @@ function Parallax($$renderer, $$props) {
 // src/lib/components/Poster.svelte
 function Poster($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
+		let ui = derived(() => UI[appState.language]);
 		function focusPoster(id) {}
-		$$renderer.push(`<div class="pointer-events-none absolute inset-0"><button type="button" class="poster-btn pointer-events-auto absolute flex cursor-pointer items-center justify-center border-2 px-1 text-center font-bold tracking-[0.05em] transition-colors duration-100 select-none svelte-z5yxtz"${attr_style(`${rectToPercentStyle(POSTERS.about)}background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.dark};`)} aria-label="Open About Me" aria-haspopup="dialog"><span class="poster-text whitespace-nowrap svelte-z5yxtz">ABOUT ME</span></button> <button type="button" class="poster-btn pointer-events-auto absolute flex cursor-pointer items-center justify-center border-2 px-1 text-center font-bold tracking-[0.12em] transition-colors duration-100 select-none svelte-z5yxtz"${attr_style(`${rectToPercentStyle(POSTERS.cv)}background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.dark};`)} aria-label="Open CV preview" aria-haspopup="dialog"><span class="poster-text whitespace-nowrap svelte-z5yxtz">CV</span></button></div>`);
+		$$renderer.push(`<div class="pointer-events-none absolute inset-0"><button type="button" class="poster-btn pointer-events-auto absolute flex cursor-pointer items-center justify-center border-2 px-1 text-center font-bold tracking-[0.05em] transition-colors duration-100 select-none svelte-z5yxtz"${attr_style(`${rectToPercentStyle(POSTERS.about)}background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.dark};`)}${attr("aria-label", appState.language === "id" ? "Buka Tentang Saya" : "Open About Me")} aria-haspopup="dialog"><span class="poster-text whitespace-nowrap svelte-z5yxtz">${escape_html(ui().about)}</span></button> <button type="button" class="poster-btn pointer-events-auto absolute flex cursor-pointer items-center justify-center border-2 px-1 text-center font-bold tracking-[0.12em] transition-colors duration-100 select-none svelte-z5yxtz"${attr_style(`${rectToPercentStyle(POSTERS.cv)}background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.dark};`)} aria-label="Open CV preview" aria-haspopup="dialog"><span class="poster-text whitespace-nowrap svelte-z5yxtz">CV</span></button></div>`);
 		bind_props($$props, { focusPoster });
 	});
 }
@@ -945,8 +1235,13 @@ function Poster($$renderer, $$props) {
 function SeatMenu($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		let focusedIndex = null;
-		$$renderer.push(`<nav aria-label="Portfolio sections" class="pointer-events-none absolute inset-0"><!--[-->`);
-		const each_array = ensure_array_like(MENU_ITEMS);
+		let ui = derived(() => UI[appState.language]);
+		let menuItems = derived(() => MENU_ITEMS.map((item) => ({
+			...item,
+			label: MENU_TRANSLATIONS[appState.language][item.id].label
+		})));
+		$$renderer.push(`<nav${attr("aria-label", ui().sections)} class="pointer-events-none absolute inset-0"><!--[-->`);
+		const each_array = ensure_array_like(menuItems());
 		for (let i = 0, $$length = each_array.length; i < $$length; i++) {
 			let item = each_array[i];
 			$$renderer.push(`<button type="button" class="seat-btn pointer-events-auto group absolute flex min-h-[44px] cursor-pointer flex-col items-center justify-center px-1 text-center transition-colors duration-100 select-none svelte-12gajv2"${attr_style(`${rectToPercentStyle(SEAT_RECTS[i])}background:${appState.activeSection === item.id || appState.hoveredSection === item.id || focusedIndex === i ? PALETTE.dark : "transparent"};color:${appState.activeSection === item.id || appState.hoveredSection === item.id || focusedIndex === i ? PALETTE.bright : PALETTE.dark};border:2px solid ${appState.activeSection === item.id || appState.hoveredSection === item.id || focusedIndex === i ? PALETTE.dark : "transparent"};`)}${attr("aria-current", appState.activeSection === item.id ? "page" : void 0)}${attr("aria-label", item.label)}><span class="seat-label flex max-w-full items-center justify-center gap-1.5 whitespace-nowrap font-bold tracking-[0.04em] svelte-12gajv2">`);
@@ -1107,9 +1402,31 @@ function Scene($$renderer, $$props) {
 		bind_props($$props, { restorePosterFocus });
 	});
 }
+// src/lib/components/LanguageSwitch.svelte
+function LanguageSwitch($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let ui = derived(() => UI[appState.language]);
+		$$renderer.push(`<div class="language-switch fixed z-50 flex border-2 svelte-oq8zre"${attr_style(`background:${PALETTE.dark};border-color:${PALETTE.mid};`)} role="group"${attr("aria-label", ui().switchLanguage)}><button type="button" class="language-option cursor-pointer border-0 px-2 py-1.5 text-xs font-bold svelte-oq8zre"${attr_style(`background:${appState.language === "en" ? PALETTE.bright : "transparent"};color:${appState.language === "en" ? PALETTE.dark : PALETTE.bright};`)}${attr("aria-pressed", appState.language === "en")}>EN</button> <button type="button" class="language-option cursor-pointer border-0 px-2 py-1.5 text-xs font-bold svelte-oq8zre"${attr_style(`background:${appState.language === "id" ? PALETTE.bright : "transparent"};color:${appState.language === "id" ? PALETTE.dark : PALETTE.bright};`)}${attr("aria-pressed", appState.language === "id")}>ID</button></div>`);
+	});
+}
 // src/routes/+page.svelte
 function _page($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
+		const CV_FILES = {
+			en: {
+				filename: "CV_Faiq Ramzy Nabighah (English).pdf",
+				pdfUrl: "CV_Faiq Ramzy Nabighah (English).pdf"
+			},
+			id: {
+				filename: "CV_Faiq Ramzy Nabighah (Indonesia).pdf",
+				pdfUrl: "CV_Faiq Ramzy Nabighah (Indonesia).pdf"
+			}
+		};
+		let ui = derived(() => UI[appState.language]);
+		let posterText = derived(() => POSTER_TRANSLATIONS[appState.language]);
+		let aboutText = derived(() => ABOUT_TRANSLATIONS[appState.language]);
+		let cvText = derived(() => CV_TRANSLATIONS[appState.language]);
+		let cvFile = derived(() => CV_FILES[appState.language]);
 		function closePosterModal() {
 			appState.lastPosterTrigger;
 			appState.closePoster();
@@ -1120,6 +1437,8 @@ function _page($$renderer, $$props) {
 		testing, deployment, and implementation.</p></main> `);
 		Scene($$renderer, {});
 		$$renderer.push(`<!----> `);
+		LanguageSwitch($$renderer, {});
+		$$renderer.push(`<!----> `);
 		if (appState.activeSection) {
 			$$renderer.push("<!--[0-->");
 			ContentPage($$renderer, { section: appState.activeSection });
@@ -1127,26 +1446,26 @@ function _page($$renderer, $$props) {
 		$$renderer.push(`<!--]--> `);
 		Modal($$renderer, {
 			open: appState.activeModal === "about",
-			title: ABOUT_POSTER.title,
-			kicker: ABOUT_POSTER.kicker,
+			title: posterText().aboutTitle,
+			kicker: posterText().aboutKicker,
 			onClose: closePosterModal,
 			children: ($$renderer) => {
 				$$renderer.push(`<div><div class="flow-root">`);
 				AboutPhotoSlot($$renderer, {
 					src: asset(ABOUT_POSTER.photoUrl),
-					alt: ABOUT_POSTER.photoAlt
+					alt: aboutText().photoAlt
 				});
 				$$renderer.push(`<!----> <!--[-->`);
-				const each_array = ensure_array_like(ABOUT_POSTER.paragraphs);
+				const each_array = ensure_array_like(aboutText().paragraphs);
 				for (let idx = 0, $$length = each_array.length; idx < $$length; idx++) {
 					let p = each_array[idx];
-					$$renderer.push(`<p${attr_class(clsx(idx < ABOUT_POSTER.paragraphs.length - 1 ? "m-0 mb-3 leading-relaxed" : "m-0 leading-relaxed"))}${attr_style(`color:${PALETTE.light};`)}>${escape_html(p)}</p>`);
+					$$renderer.push(`<p${attr_class(clsx(idx < aboutText().paragraphs.length - 1 ? "m-0 mb-3 leading-relaxed" : "m-0 leading-relaxed"))}${attr_style(`color:${PALETTE.light};`)}>${escape_html(p)}</p>`);
 				}
 				$$renderer.push(`<!--]--></div> <dl class="clear-both mt-5 grid grid-cols-1 gap-3 border-t-2 pt-4 sm:grid-cols-2"${attr_style(`border-color:${PALETTE.mid};`)}><!--[-->`);
-				const each_array_1 = ensure_array_like(ABOUT_POSTER.facts);
+				const each_array_1 = ensure_array_like(aboutText().facts);
 				for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
 					let fact = each_array_1[$$index_1];
-					$$renderer.push(`<div><dt class="text-xs font-bold tracking-[0.06em] uppercase"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(fact.label)}</dt> <dd class="m-0 mt-0.5 text-base font-semibold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(fact.value)}</dd></div>`);
+					$$renderer.push(`<div><dt class="text-xs font-bold tracking-[0.06em] uppercase"${attr_style(`color:${PALETTE.mid};`)}>${escape_html(fact[0])}</dt> <dd class="m-0 mt-0.5 text-base font-semibold"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(fact[1])}</dd></div>`);
 				}
 				$$renderer.push(`<!--]--></dl></div>`);
 			},
@@ -1155,23 +1474,23 @@ function _page($$renderer, $$props) {
 		$$renderer.push(`<!----> `);
 		Modal($$renderer, {
 			open: appState.activeModal === "cv",
-			title: CV_POSTER.title,
-			kicker: `${CV_POSTER.kicker} · ${CV_POSTER.updated}`,
+			title: posterText().cvTitle,
+			kicker: `${posterText().cvKicker} · ${posterText().cvUpdated}`,
 			onClose: closePosterModal,
 			children: ($$renderer) => {
-				$$renderer.push(`<div class="space-y-4"><p class="m-0 leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(CV_POSTER.summary)}</p> <div class="space-y-3"><!--[-->`);
-				const each_array_2 = ensure_array_like(CV_POSTER.sections);
+				$$renderer.push(`<div class="space-y-4"><p class="m-0 leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(cvText().summary)}</p> <div class="space-y-3"><!--[-->`);
+				const each_array_2 = ensure_array_like(cvText().sections);
 				for (let $$index_3 = 0, $$length = each_array_2.length; $$index_3 < $$length; $$index_3++) {
 					let sec = each_array_2[$$index_3];
-					$$renderer.push(`<div class="border-2 p-3"${attr_style(`border-color:${PALETTE.mid};`)}><h3 class="m-0 mb-1.5 text-base font-bold tracking-[0.04em]"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(sec.heading)}</h3> <!--[-->`);
-					const each_array_3 = ensure_array_like(sec.lines);
+					$$renderer.push(`<div class="border-2 p-3"${attr_style(`border-color:${PALETTE.mid};`)}><h3 class="m-0 mb-1.5 text-base font-bold tracking-[0.04em]"${attr_style(`color:${PALETTE.bright};`)}>${escape_html(sec[0])}</h3> <!--[-->`);
+					const each_array_3 = ensure_array_like(sec.slice(1));
 					for (let $$index_2 = 0, $$length = each_array_3.length; $$index_2 < $$length; $$index_2++) {
 						let line = each_array_3[$$index_2];
 						$$renderer.push(`<p class="m-0 text-sm leading-relaxed"${attr_style(`color:${PALETTE.light};`)}>${escape_html(line)}</p>`);
 					}
 					$$renderer.push(`<!--]--></div>`);
 				}
-				$$renderer.push(`<!--]--></div> <div class="flex flex-wrap items-center justify-end gap-3 border-t-2 pt-4"${attr_style(`border-color:${PALETTE.mid};`)}><a${attr("href", asset(CV_POSTER.pdfUrl))}${attr("download", CV_POSTER.filename)} class="inline-flex min-h-[44px] items-center whitespace-nowrap border-2 px-5 py-2 text-base font-bold tracking-[0.04em] no-underline transition-colors duration-100"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>Download CV</a></div></div>`);
+				$$renderer.push(`<!--]--></div> <div class="flex flex-wrap items-center justify-end gap-3 border-t-2 pt-4"${attr_style(`border-color:${PALETTE.mid};`)}><a${attr("href", asset(cvFile().pdfUrl))}${attr("download", cvFile().filename)} class="inline-flex min-h-[44px] items-center whitespace-nowrap border-2 px-5 py-2 text-base font-bold tracking-[0.04em] no-underline transition-colors duration-100"${attr_style(`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`)}>${escape_html(ui().downloadCv)}</a></div></div>`);
 			},
 			$$slots: { default: true }
 		});

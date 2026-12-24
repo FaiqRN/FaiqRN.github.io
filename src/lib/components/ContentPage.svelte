@@ -12,6 +12,7 @@
 	import type { SectionId } from '$lib/types';
 	import Modal from './Modal.svelte';
 	import PixelThumbnail from './PixelThumbnail.svelte';
+	import { INDONESIAN_CARD_TRANSLATIONS, MENU_TRANSLATIONS, UI } from '$lib/i18n';
 
 	interface Props {
 		section: SectionId;
@@ -27,11 +28,47 @@
 		slideIndexes = { ...slideIndexes, [projectId]: nextIndex };
 	}
 
-	let currentMeta = $derived(MENU_ITEMS.find((m) => m.id === section) ?? MENU_ITEMS[0]);
+	let ui = $derived(UI[appState.language]);
+	let menuItems = $derived(MENU_ITEMS.map((item) => ({
+		...item,
+		label: MENU_TRANSLATIONS[appState.language][item.id].label,
+		heading: MENU_TRANSLATIONS[appState.language][item.id].heading,
+		subheading: MENU_TRANSLATIONS[appState.language][item.id].subheading
+	})));
+	let currentMeta = $derived(menuItems.find((m) => m.id === section) ?? menuItems[0]);
+
+	let localizedProjects = $derived(
+		PROJECTS.map((project) =>
+			appState.language === 'id'
+				? { ...project, ...INDONESIAN_CARD_TRANSLATIONS.projects[project.id] }
+				: project
+		)
+	);
+	let localizedExperience = $derived(
+		EXPERIENCE.map((item) =>
+			appState.language === 'id'
+				? { ...item, ...INDONESIAN_CARD_TRANSLATIONS.experience[item.id] }
+				: item
+		)
+	);
+	let localizedCertifications = $derived(
+		CERTIFICATIONS.map((item) =>
+			appState.language === 'id'
+				? { ...item, ...INDONESIAN_CARD_TRANSLATIONS.certifications[item.id] }
+				: item
+		)
+	);
+	let localizedContacts = $derived(
+		CONTACT_ITEMS.map((item) =>
+			appState.language === 'id'
+				? { ...item, ...INDONESIAN_CARD_TRANSLATIONS.contacts[item.id] }
+				: item
+		)
+	);
 
 	let selectedProject = $derived(
 		appState.selectedProjectId
-			? PROJECTS.find((p) => p.id === appState.selectedProjectId) ?? null
+			? localizedProjects.find((p) => p.id === appState.selectedProjectId) ?? null
 			: null
 	);
 
@@ -84,11 +121,11 @@
 				style={`background:${PALETTE.mid};color:${PALETTE.dark};border-color:${PALETTE.bright};`}
 				onclick={() => appState.closeSection()}
 			>
-				BACK [ESC]
+				{ui.back} [ESC]
 			</button>
 
-			<nav aria-label="Content tabs" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-				{#each MENU_ITEMS as tab (tab.id)}
+			<nav aria-label={ui.contentTabs} class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+				{#each menuItems as tab (tab.id)}
 					<button
 						type="button"
 						class="min-h-[40px] cursor-pointer whitespace-nowrap border-2 px-2.5 py-1.5 text-xs font-bold tracking-[0.04em] transition-colors duration-100 sm:px-3.5 sm:text-sm"
@@ -125,7 +162,7 @@
 			{#if section === 'projects'}
 				<!-- 2-column card grid (1 column on mobile) -->
 				<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-					{#each PROJECTS as project (project.id)}
+					{#each localizedProjects as project (project.id)}
 						<article
 							class="project-card flex flex-col border-4 p-4"
 							style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
@@ -166,7 +203,7 @@
 									style={`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`}
 									onclick={() => (appState.selectedProjectId = project.id)}
 								>
-									Case study
+									{ui.caseStudy}
 								</button>
 								<a
 									href={project.sourceUrl}
@@ -175,7 +212,7 @@
 									class="project-action-secondary inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline transition-colors duration-100"
 									style={`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`}
 								>
-									Source
+									{ui.source}
 								</a>
 							</div>
 						</article>
@@ -188,10 +225,10 @@
 						style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
 					>
 						<h2 class="m-0 text-2xl font-bold" style={`color:${PALETTE.mid};`}>
-							Coming Soon
+							{ui.comingSoon}
 						</h2>
 					</article>
-					{#each EXPERIENCE as exp (exp.id)}
+					{#each localizedExperience as exp (exp.id)}
 						<article
 							class="flex flex-col border-4 p-5"
 							style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
@@ -227,7 +264,7 @@
 				</div>
 			{:else if section === 'certifications'}
 				<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-					{#each CERTIFICATIONS as cert (cert.id)}
+					{#each localizedCertifications as cert (cert.id)}
 						<article
 							class="flex flex-col border-4 p-5"
 							style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
@@ -243,7 +280,7 @@
 							</h2>
 							{#if cert.validity}
 								<p class="m-0 text-sm" style={`color:${PALETTE.mid};`}>
-									Valid: {cert.validity}
+									{ui.valid}: {cert.validity}
 								</p>
 							{/if}
 
@@ -259,7 +296,7 @@
 				</div>
 			{:else if section === 'contact'}
 				<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-					{#each CONTACT_ITEMS as contact (contact.id)}
+					{#each localizedContacts as contact (contact.id)}
 						<article
 							class="flex flex-col border-4 p-5"
 							style={`background:${PALETTE.dark};border-color:${PALETTE.mid};`}
@@ -282,7 +319,7 @@
 									class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-3.5 py-1.5 text-sm font-bold tracking-[0.04em] no-underline"
 									style={`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`}
 								>
-									Open
+									{ui.open}
 								</a>
 								{#if contact.copyable}
 									<button
@@ -291,7 +328,7 @@
 										style={`background:${PALETTE.dark};color:${PALETTE.bright};border-color:${PALETTE.mid};`}
 										onclick={() => copyText(contact.id, contact.value)}
 									>
-										{copiedId === contact.id ? 'Copied' : 'Copy'}
+										{copiedId === contact.id ? ui.copied : ui.copy}
 									</button>
 								{/if}
 							</div>
@@ -323,19 +360,19 @@
 			/>
 
 			<div>
-				<h3 class="m-0 mb-1 text-lg font-bold" style={`color:${PALETTE.bright};`}>Overview</h3>
+				<h3 class="m-0 mb-1 text-lg font-bold" style={`color:${PALETTE.bright};`}>{ui.overview}</h3>
 				<p class="m-0" style={`color:${PALETTE.light};`}>{selectedProject.caseStudy.overview}</p>
 			</div>
 			<div>
-				<h3 class="m-0 mb-1 text-lg font-bold" style={`color:${PALETTE.bright};`}>Challenge</h3>
+				<h3 class="m-0 mb-1 text-lg font-bold" style={`color:${PALETTE.bright};`}>{ui.challenge}</h3>
 				<p class="m-0" style={`color:${PALETTE.light};`}>{selectedProject.caseStudy.challenge}</p>
 			</div>
 			<div>
-				<h3 class="m-0 mb-1 text-lg font-bold" style={`color:${PALETTE.bright};`}>Approach</h3>
+				<h3 class="m-0 mb-1 text-lg font-bold" style={`color:${PALETTE.bright};`}>{ui.approach}</h3>
 				<p class="m-0" style={`color:${PALETTE.light};`}>{selectedProject.caseStudy.approach}</p>
 			</div>
 			<div>
-				<h3 class="m-0 mb-1 text-lg font-bold" style={`color:${PALETTE.bright};`}>Outcome</h3>
+				<h3 class="m-0 mb-1 text-lg font-bold" style={`color:${PALETTE.bright};`}>{ui.outcome}</h3>
 				<p class="m-0" style={`color:${PALETTE.light};`}>{selectedProject.caseStudy.outcome}</p>
 			</div>
 
@@ -348,7 +385,7 @@
 					class="inline-flex min-h-[40px] items-center whitespace-nowrap border-2 px-4 py-1.5 text-sm font-bold no-underline"
 					style={`background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.bright};`}
 				>
-					View Source
+					{ui.viewSource}
 				</a>
 			</div>
 		</div>

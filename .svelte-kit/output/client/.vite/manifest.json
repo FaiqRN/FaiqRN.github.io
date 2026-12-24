@@ -1,6 +1,6 @@
 {
   ".svelte-kit/generated/build/client-optimized/app.js": {
-    "file": "_app/immutable/entry/app.CLUIIbG7.js",
+    "file": "_app/immutable/entry/app.DIXjNL5-.js",
     "name": "entry/app",
     "src": ".svelte-kit/generated/build/client-optimized/app.js",
     "isEntry": true,
@@ -15,7 +15,7 @@
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/0.js": {
-    "file": "_app/immutable/nodes/0.tf5_WMNG.js",
+    "file": "_app/immutable/nodes/0.BZKPK2kQ.js",
     "name": "nodes/0",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/0.js",
     "isEntry": true,
@@ -23,7 +23,7 @@
       "_DNKCHwFp.js"
     ],
     "css": [
-      "_app/immutable/assets/0.BzIlgobO.css"
+      "_app/immutable/assets/0.oKa1jL2N.css"
     ],
     "assets": [
       "_app/immutable/assets/pixelify-sans-cyrillic-400-normal.DfOZNMlW.woff",
@@ -66,7 +66,7 @@
     ]
   },
   ".svelte-kit/generated/build/client-optimized/nodes/2.js": {
-    "file": "_app/immutable/nodes/2.vai_td-r.js",
+    "file": "_app/immutable/nodes/2.DSxRlGZF.js",
     "name": "nodes/2",
     "src": ".svelte-kit/generated/build/client-optimized/nodes/2.js",
     "isEntry": true,
@@ -75,7 +75,7 @@
       "_B5gSvdfF.js"
     ],
     "css": [
-      "_app/immutable/assets/2.DzoLIKyX.css"
+      "_app/immutable/assets/2.C2dr6EXv.css"
     ]
   },
   ".svelte-kit/generated/build/shared/error-template.js": {

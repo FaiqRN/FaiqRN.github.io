@@ -2,9 +2,11 @@
 	import { PALETTE, POSTERS, rectToPercentStyle } from '$lib/sceneLayout';
 	import { appState } from '$lib/state.svelte';
 	import type { PosterModalId } from '$lib/types';
+	import { UI } from '$lib/i18n';
 
 	let aboutBtn = $state<HTMLButtonElement | null>(null);
 	let cvBtn = $state<HTMLButtonElement | null>(null);
+	let ui = $derived(UI[appState.language]);
 
 	export function focusPoster(id: PosterModalId | null) {
 		if (id === 'about') aboutBtn?.focus();
@@ -19,11 +21,11 @@
 		type="button"
 		class="poster-btn pointer-events-auto absolute flex cursor-pointer items-center justify-center border-2 px-1 text-center font-bold tracking-[0.05em] transition-colors duration-100 select-none"
 		style={`${rectToPercentStyle(POSTERS.about)}background:${PALETTE.bright};color:${PALETTE.dark};border-color:${PALETTE.dark};`}
-		aria-label="Open About Me"
+		aria-label={appState.language === 'id' ? 'Buka Tentang Saya' : 'Open About Me'}
 		aria-haspopup="dialog"
 		onclick={() => appState.openPoster('about')}
 	>
-		<span class="poster-text whitespace-nowrap">ABOUT ME</span>
+		<span class="poster-text whitespace-nowrap">{ui.about}</span>
 	</button>
 
 	<!-- Compact top-right interactive plaque: CV -->

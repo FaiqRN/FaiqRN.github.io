@@ -1,8 +1,9 @@
-import type { PosterModalId, SectionId, TunnelLightingState } from './types';
+import type { Language, PosterModalId, SectionId, TunnelLightingState } from './types';
 import { getTunnelState } from './tunnel';
 
 /** Global reactive app state powered by Svelte 5 runes */
 class AppState {
+	language = $state<Language>('en');
 	hoveredSection = $state<SectionId | null>(null);
 	activeSection = $state<SectionId | null>(null);
 	activeModal = $state<PosterModalId | null>(null);
@@ -16,6 +17,16 @@ class AppState {
 
 	/** Whether motion loops should pause (tab hidden or user prefers reduced motion) */
 	isPaused = $derived(this.reducedMotion || this.tabHidden);
+
+	setLanguage(language: Language) {
+		this.language = language;
+		if (typeof localStorage !== 'undefined') {
+			localStorage.setItem('portfolio-language', language);
+		}
+		if (typeof document !== 'undefined') {
+			document.documentElement.lang = language;
+		}
+	}
 
 	openSection(id: SectionId) {
 		this.activeModal = null;

@@ -2,6 +2,7 @@
 	import { MENU_ITEMS } from '$lib/data';
 	import { PALETTE, SEAT_RECTS, rectToPercentStyle } from '$lib/sceneLayout';
 	import { appState } from '$lib/state.svelte';
+	import { MENU_TRANSLATIONS, UI } from '$lib/i18n';
 	import type { SectionId } from '$lib/types';
 
 	let seatButtons = $state<Array<HTMLButtonElement | null>>([null, null, null, null]);
@@ -30,10 +31,16 @@
 	function selectSection(id: SectionId) {
 		appState.openSection(id);
 	}
+
+	let ui = $derived(UI[appState.language]);
+	let menuItems = $derived(MENU_ITEMS.map((item) => ({
+		...item,
+		label: MENU_TRANSLATIONS[appState.language][item.id].label
+	})));
 </script>
 
-<nav aria-label="Portfolio sections" class="pointer-events-none absolute inset-0">
-	{#each MENU_ITEMS as item, i (item.id)}
+<nav aria-label={ui.sections} class="pointer-events-none absolute inset-0">
+	{#each menuItems as item, i (item.id)}
 		<button
 			bind:this={seatButtons[i]}
 			type="button"
